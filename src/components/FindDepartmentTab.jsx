@@ -25,8 +25,7 @@ export default function FindDepartmentTab({
   setMatchResult,
   onConfirmDepartment,
   onShowOtherDepartments,
-  onCrisisDetected,
-  onDebugMatch
+  onCrisisDetected
 }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -35,14 +34,6 @@ export default function FindDepartmentTab({
     setSelectedCards((prev) =>
       prev.includes(card) ? prev.filter((item) => item !== card) : [...prev, card]
     );
-  }
-
-  function fillRiyaExample() {
-    setSelectedCards(['Exam stress', 'Money worries', "Can't sleep"]);
-    setFreeText(
-      "I'm in 2nd year with two exams next week and I'm really worried about paying the rest of my tuition fees on time."
-    );
-    setError('');
   }
 
   async function handleSubmit(e) {
@@ -56,7 +47,6 @@ export default function FindDepartmentTab({
     setLoading(true);
     try {
       const data = await postMatch({ cards: selectedCards, text: freeText });
-      onDebugMatch(data);
       if (data.crisis) {
         onCrisisDetected();
         return;
@@ -86,12 +76,7 @@ export default function FindDepartmentTab({
       </div>
 
       <form className="card stack-md" onSubmit={handleSubmit}>
-        <div className="row-wrap" style={{ justifyContent: 'space-between' }}>
-          <span style={{ fontWeight: 700 }}>What&apos;s weighing on you? (Select all that apply)</span>
-          <button type="button" className="btn btn-secondary" onClick={fillRiyaExample}>
-            Use Riya&apos;s example
-          </button>
-        </div>
+        <span style={{ fontWeight: 700 }}>What&apos;s weighing on you? (Select all that apply)</span>
 
         <div className="chip-grid" role="group" aria-label="Common student situations">
           {CONDITION_CARDS.map((card) => {

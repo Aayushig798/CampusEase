@@ -17,8 +17,7 @@ export default function WhileYouWaitView({
   urgency,
   onBack,
   onOpenImmediateHelp,
-  onCrisisDetected,
-  onDebugCheckin
+  onCrisisDetected
 }) {
   const [checkinMood, setCheckinMood] = useState(null);
   const [checkinNote, setCheckinNote] = useState('');
@@ -38,7 +37,6 @@ export default function WhileYouWaitView({
         departmentName: booking?.departmentName || dept?.name,
         note: checkinNote
       });
-      onDebugCheckin(data);
       if (data.crisis) {
         onCrisisDetected();
         return;

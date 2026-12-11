@@ -138,6 +138,7 @@ export default function DepartmentsTab({
   onBookAdvisor
 }) {
   const [query, setQuery] = useState('');
+  const [previewId, setPreviewId] = useState(null);
 
   const selectedDept = selectedDeptId ? departments.find((d) => d.id === selectedDeptId) : null;
   if (selectedDept) {
@@ -174,36 +175,41 @@ export default function DepartmentsTab({
     return aHi - bHi;
   });
 
+  const previewDept = sorted.find((d) => d.id === previewId) || sorted[0] || null;
+
   return (
     <section className="stack-lg" aria-labelledby="depts-heading">
-      <div className="stack-sm">
-        <h1 id="depts-heading" className="page-title">
-          Departments (12)
-        </h1>
-        <p className="muted" style={{ margin: 0 }}>
-          Search any topic, policy, or department name to see hours, contacts, policies, and booking.
-        </p>
-      </div>
+      <div className="card stack-md">
+        <div className="row-wrap" style={{ justifyContent: 'space-between' }}>
+          <div>
+            <div className="eyebrow">Directory</div>
+            <h1 id="depts-heading" className="page-title">
+              Results ({sorted.length})
+            </h1>
+          </div>
+          <span className="badge badge-low">All 12 support teams</span>
+        </div>
 
-      <div className="card stack-sm">
-        <label htmlFor="dept-search" className="field-label">
-          Search departments or support topics
-        </label>
-        <div style={{ position: 'relative' }}>
-          <Search
-            size={18}
-            aria-hidden="true"
-            style={{ position: 'absolute', left: '14px', top: '14px', opacity: 0.65 }}
-          />
-          <input
-            id="dept-search"
-            type="search"
-            className="text-input"
-            style={{ paddingLeft: '42px' }}
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Try: extension, fee instalment, sleep, visa, laptop..."
-          />
+        <div>
+          <label htmlFor="dept-search" className="sr-only">
+            Search departments or support topics
+          </label>
+          <div style={{ position: 'relative' }}>
+            <Search
+              size={18}
+              aria-hidden="true"
+              style={{ position: 'absolute', left: '16px', top: '14px', opacity: 0.65 }}
+            />
+            <input
+              id="dept-search"
+              type="search"
+              className="text-input"
+              style={{ paddingLeft: '44px' }}
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search: extension, fee instalment, sleep, visa, laptop..."
+            />
+          </div>
         </div>
       </div>
 
@@ -214,40 +220,102 @@ export default function DepartmentsTab({
           </p>
         </div>
       ) : (
-        <div className="stack-md">
-          {sorted.map((dept) => {
-            const isSuggested = highlightedIds.includes(dept.id);
-            return (
-              <article key={dept.id} className="card stack-sm">
-                <div className="row-wrap" style={{ justifyContent: 'space-between' }}>
-                  <h2 className="section-title">{dept.name}</h2>
-                  {isSuggested && <span className="badge badge-low">Also relevant</span>}
-                </div>
+        <div className="split-grid">
+          <div className="ticket-list">
+            {sorted.map((dept) => {
+              const isSuggested = highlightedIds.includes(dept.id);
+              const isPreview = previewDept?.id === dept.id;
+              return (
+                <article
+                  key={dept.id}
+                  className={`ticket-card ${isPreview ? 'active-ticket' : ''}`}
+                  onMouseEnter={() => setPreviewId(dept.id)}
+                >
+                  <div className="row-wrap" style={{ justifyContent: 'space-between' }}>
+                    <h2 className="section-title">{dept.name}</h2>
+                    {isSuggested ? (
+                      <span className="badge badge-gold">Also relevant</span>
+                    ) : (
+                      <span className="badge badge-low">{dept.policies.length} policies</span>
+                    )}
+                  </div>
+                  <p className="muted" style={{ margin: 0, fontSize: '0.94rem' }}>
+                    {dept.shortDescription}
+                  </p>
+                  <hr className="ticket-divider" />
+                  <div className="row-wrap" style={{ justifyContent: 'space-between' }}>
+                    <span className="muted" style={{ fontSize: '0.86rem' }}>
+                      <strong>Wait:</strong> {dept.waitTime}
+                    </span>
+                    <div className="row-wrap">
+                      <button
+                        type="button"
+                        className="btn btn-secondary"
+                        onClick={() => onSelectDept(dept.id)}
+                      >
+                        Details
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-primary"
+                        onClick={() => onBookAdvisor(dept.id)}
+                      >
+                        Book now
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          {previewDept && (
+            <aside className="panel-dark stack-md" style={{ position: 'sticky', top: '20px' }} aria-label="Department quick preview">
+              <div className="stack-sm">
+                <span className="badge badge-gold" style={{ alignSelf: 'flex-start' }}>
+                  Quick Overview
+                </span>
+                <h2 className="section-title" style={{ fontSize: '1.3rem' }}>
+                  {previewDept.name}
+                </h2>
                 <p className="muted" style={{ margin: 0 }}>
-                  {dept.shortDescription}
+                  {previewDept.whatToExpect}
                 </p>
-                <p style={{ margin: 0, fontSize: '0.9rem' }}>
-                  <strong>Wait:</strong> {dept.waitTime}
-                </p>
-                <div className="row-wrap">
-                  <button
-                    type="button"
-                    className="btn btn-primary"
-                    onClick={() => onSelectDept(dept.id)}
-                  >
-                    View details &amp; policies
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-secondary"
-                    onClick={() => onBookAdvisor(dept.id)}
-                  >
-                    Book an advisor
-                  </button>
+              </div>
+
+              <div className="stack-sm" style={{ fontSize: '0.92rem' }}>
+                <div>
+                  <strong>Hours:</strong> {previewDept.openingHours}
                 </div>
-              </article>
-            );
-          })}
+                <div>
+                  <strong>Location:</strong> {previewDept.contacts.location}
+                </div>
+                <div>
+                  <strong>Walk-ins:</strong> {previewDept.contacts.walkInHours}
+                </div>
+                <div>
+                  <strong>Advisor:</strong> {previewDept.advisors[0]?.name}
+                </div>
+              </div>
+
+              <div className="stack-sm">
+                <button
+                  type="button"
+                  className="btn btn-primary btn-full"
+                  onClick={() => onSelectDept(previewDept.id)}
+                >
+                  Open full policies &amp; details
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-full"
+                  onClick={() => onImmediateHelp(previewDept.id)}
+                >
+                  Immediate help (0 wait)
+                </button>
+              </div>
+            </aside>
+          )}
         </div>
       )}
     </section>

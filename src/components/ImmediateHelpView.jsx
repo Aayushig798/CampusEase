@@ -51,6 +51,8 @@ export default function ImmediateHelpView({
   const [isPlaying, setIsPlaying] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const [audioCompleted, setAudioCompleted] = useState(false);
+  const [toolCompleted, setToolCompleted] = useState(Boolean(postAudioMood));
+  const [selectedMoneyOption, setSelectedMoneyOption] = useState('');
   const [checkedSteps, setCheckedSteps] = useState([]);
   const [peerInput, setPeerInput] = useState('');
   const [peerMessages, setPeerMessages] = useState([
@@ -67,6 +69,7 @@ export default function ImmediateHelpView({
         if (prev + 1 >= TOTAL_BREATHING_SECONDS) {
           setIsPlaying(false);
           setAudioCompleted(true);
+          setToolCompleted(true);
           return TOTAL_BREATHING_SECONDS;
         }
         return prev + 1;
@@ -94,6 +97,7 @@ export default function ImmediateHelpView({
   function finishBreathingNow() {
     setIsPlaying(false);
     setAudioCompleted(true);
+    setToolCompleted(true);
   }
 
   function resetBreathing() {
@@ -103,9 +107,13 @@ export default function ImmediateHelpView({
   }
 
   function toggleChecklist(idx) {
-    setCheckedSteps((prev) =>
-      prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx]
-    );
+    setCheckedSteps((prev) => {
+      const next = prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx];
+      if (next.length === EXTENSION_CHECKLIST.length) {
+        setToolCompleted(true);
+      }
+      return next;
+    });
   }
 
   async function handlePeerSend(e) {
@@ -136,6 +144,7 @@ export default function ImmediateHelpView({
       }
     ]);
     setPeerInput('');
+    setToolCompleted(true);
   }
 
   const toolMeta = {
@@ -253,31 +262,71 @@ export default function ImmediateHelpView({
               );
             })}
           </div>
+          <div className="row-wrap" style={{ justifyContent: 'space-between' }}>
+            <span className="muted" style={{ fontSize: '0.9rem' }}>
+              {checkedSteps.length} of {EXTENSION_CHECKLIST.length} steps checked
+            </span>
+            <button
+              type="button"
+              className="btn btn-primary"
+              disabled={checkedSteps.length === 0}
+              onClick={() => setToolCompleted(true)}
+            >
+              Done with checklist
+            </button>
+          </div>
         </div>
       )}
 
       {activeTool === 'money-help' && (
         <div className="card stack-md" role="tabpanel" aria-label="Money-help options">
           <h2 className="section-title">Money-Help Options (Placeholder)</h2>
+          <p className="muted" style={{ margin: 0 }}>
+            Select an option you&apos;d like to explore or accept to continue.
+          </p>
           <div className="stack-sm">
-            <div className="card-soft stack-sm">
-              <strong>1. 3- or 4-Part Fee Instalment Plan</strong>
-              <p className="muted" style={{ margin: 0 }}>
-                Zero surcharge. Requesting a plan immediately places a 14-day hold on late fees and keeps exam access open.
-              </p>
-            </div>
-            <div className="card-soft stack-sm">
-              <strong>2. Emergency Hardship Grant (Non-repayable)</strong>
-              <p className="muted" style={{ margin: 0 }}>
-                ₹5,000–₹25,000 (placeholder) for essential rent, food, or sudden bills, reviewed in 48h for urgent cases.
-              </p>
-            </div>
-            <div className="card-soft stack-sm">
-              <strong>3. 48-Hour Short-Term Bridge Loan</strong>
-              <p className="muted" style={{ margin: 0 }}>
-                Interest-free short loan if a scholarship or family transfer is delayed.
-              </p>
-            </div>
+            {[
+              {
+                id: 'instalment',
+                title: '1. 3- or 4-Part Fee Instalment Plan',
+                desc: 'Zero surcharge. Requesting a plan immediately places a 14-day hold on late fees and keeps exam access open.'
+              },
+              {
+                id: 'hardship',
+                title: '2. Emergency Hardship Grant (Non-repayable)',
+                desc: '₹5,000–₹25,000 (placeholder) for essential rent, food, or sudden bills, reviewed in 48h for urgent cases.'
+              },
+              {
+                id: 'bridge',
+                title: '3. 48-Hour Short-Term Bridge Loan',
+                desc: 'Interest-free short loan if a scholarship or family transfer is delayed.'
+              }
+            ].map((opt) => {
+              const chosen = selectedMoneyOption === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  className="card-soft stack-sm"
+                  style={{
+                    textAlign: 'left',
+                    cursor: 'pointer',
+                    borderColor: chosen ? 'var(--gold)' : 'var(--border)',
+                    borderWidth: chosen ? '2px' : '1px'
+                  }}
+                  aria-pressed={chosen}
+                  onClick={() => {
+                    setSelectedMoneyOption(opt.id);
+                    setToolCompleted(true);
+                  }}
+                >
+                  <strong>{opt.title}</strong>
+                  <span className="muted" style={{ margin: 0 }}>
+                    {opt.desc}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
       )}
@@ -327,23 +376,41 @@ export default function ImmediateHelpView({
         <div className="card stack-md" role="tabpanel" aria-label="Emergency contacts">
           <h2 className="section-title">Emergency &amp; 24x7 Contacts</h2>
           <div className="stack-sm">
-            <a href="tel:14416" className="btn btn-primary btn-full">
+            <a
+              href="tel:14416"
+              className="btn btn-primary btn-full"
+              onClick={() => setToolCompleted(true)}
+            >
               <Phone size={18} aria-hidden="true" />
               Tele-MANAS Mental Health Line: 14416
             </a>
-            <a href="tel:112" className="btn btn-secondary btn-full">
+            <a
+              href="tel:112"
+              className="btn btn-secondary btn-full"
+              onClick={() => setToolCompleted(true)}
+            >
               <Phone size={18} aria-hidden="true" />
               National Emergency: 112
             </a>
             <div className="card-soft">
               <strong>Campus 24x7 On-Call Line (Placeholder):</strong> +91 000-000-2407 (Ext. 2407)
             </div>
+            <div>
+              <button
+                type="button"
+                className="btn btn-soft"
+                onClick={() => setToolCompleted(true)}
+              >
+                I&apos;ve noted these contacts — continue
+              </button>
+            </div>
           </div>
         </div>
       )}
 
-      {/* Post-audio check-in (visible once completed or anytime for smooth flow) */}
-      <div className="card stack-md" aria-labelledby="feeling-now-heading">
+      {/* Post-activity check-in: shown ONLY after user completes/accepts an immediate help option */}
+      {toolCompleted && (
+        <div className="card stack-md" aria-labelledby="feeling-now-heading" aria-live="polite">
         <div className="stack-sm">
           <h2 id="feeling-now-heading" className="section-title">
             {audioCompleted ? 'You finished the breathing pause. How are you feeling now?' : 'How are you feeling now?'}
@@ -411,7 +478,8 @@ export default function ImmediateHelpView({
             No rush at all. Stay with these 0-wait tools as long as you like, or explore any department anytime.
           </p>
         )}
-      </div>
+        </div>
+      )}
     </section>
   );
 }

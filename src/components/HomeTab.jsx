@@ -1,5 +1,5 @@
 import React from 'react';
-import { Compass, HeartHandshake, Lock, CalendarCheck, ArrowRight } from 'lucide-react';
+import { Compass, HeartHandshake, CalendarCheck, ArrowRight } from 'lucide-react';
 
 export default function HomeTab({
   onGetHelpNow,
@@ -9,12 +9,9 @@ export default function HomeTab({
   onOpenWhileWaiting
 }) {
   return (
-    <section className="stack-lg" aria-labelledby="home-heading">
-      <div className="card stack-md">
-        <div className="stack-sm">
-          <span className="badge badge-low" style={{ alignSelf: 'flex-start' }}>
-            Hi Riya · 2nd Year
-          </span>
+    <section className="home-center stack-lg" aria-labelledby="home-heading">
+      <div className="card stack-md home-card">
+        <div className="stack-sm home-card-header">
           <h1 id="home-heading" className="page-title">
             What&apos;s going on today?
           </h1>
@@ -42,7 +39,7 @@ export default function HomeTab({
       </div>
 
       {booking && (
-        <div className="card-soft stack-sm" aria-label="Active booking shortcut">
+        <div className="card-soft stack-sm home-card" aria-label="Active booking shortcut">
           <div className="row-wrap" style={{ justifyContent: 'space-between' }}>
             <div className="row-wrap">
               <CalendarCheck size={20} aria-hidden="true" />
@@ -60,17 +57,6 @@ export default function HomeTab({
           </div>
         </div>
       )}
-
-      <div className="card-soft stack-sm" role="note" aria-label="Privacy note">
-        <div className="row-wrap">
-          <Lock size={18} aria-hidden="true" />
-          <strong>Your privacy comes first</strong>
-        </div>
-        <p className="muted" style={{ margin: 0 }}>
-          Nothing you type here is logged or saved to disk. Everything stays only in memory during this session, and any
-          advisor summary is shared only if you tick the consent box. CampusEase AI is a guide, not a counsellor.
-        </p>
-      </div>
     </section>
   );
 }

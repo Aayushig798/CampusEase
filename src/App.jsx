@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   Building2,
-  Code2,
   Compass,
   Home,
   Leaf,
@@ -19,7 +18,6 @@ import ImmediateHelpView from './components/ImmediateHelpView.jsx';
 import BookingView from './components/BookingView.jsx';
 import WhileYouWaitView from './components/WhileYouWaitView.jsx';
 import SafetyScreen from './components/SafetyScreen.jsx';
-import JudgeViewPanel from './components/JudgeViewPanel.jsx';
 
 const TABS = [
   { id: 'home', label: 'Home', mobileLabel: 'Home', icon: Home },
@@ -48,14 +46,7 @@ export default function App() {
   const [booking, setBooking] = useState(null);
   const [crisisActive, setCrisisActive] = useState(false);
 
-  // Extras: Judge view, Light/Dark theme
-  const [judgeView, setJudgeView] = useState(false);
-  const [debugLog, setDebugLog] = useState({
-    lastMatch: null,
-    lastAsk: null,
-    lastSummary: null,
-    lastCheckin: null
-  });
+  // Light/Dark theme
   const [theme, setTheme] = useState(() => {
     if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches) {
       return 'dark';
@@ -110,12 +101,6 @@ export default function App() {
     setTalkTiming('');
     setBooking(null);
     setCrisisActive(false);
-    setDebugLog({
-      lastMatch: null,
-      lastAsk: null,
-      lastSummary: null,
-      lastCheckin: null
-    });
   }
 
   function switchTab(tabId) {
@@ -190,7 +175,6 @@ export default function App() {
           onOpenWhileWaiting={openWhileWaiting}
           onBack={() => setJourneyView('immediate')}
           onCrisisDetected={() => setCrisisActive(true)}
-          onDebugSummary={(data) => setDebugLog((prev) => ({ ...prev, lastSummary: data }))}
         />
       );
     }
@@ -205,7 +189,6 @@ export default function App() {
           onBack={() => switchTab('home')}
           onOpenImmediateHelp={() => openImmediateHelp(activeDept?.id)}
           onCrisisDetected={() => setCrisisActive(true)}
-          onDebugCheckin={(data) => setDebugLog((prev) => ({ ...prev, lastCheckin: data }))}
         />
       );
     }
@@ -240,7 +223,6 @@ export default function App() {
             setJourneyView('tab');
           }}
           onCrisisDetected={() => setCrisisActive(true)}
-          onDebugMatch={(data) => setDebugLog((prev) => ({ ...prev, lastMatch: data }))}
         />
       );
     }
@@ -265,152 +247,138 @@ export default function App() {
         setMessages={setAskMessages}
         onOpenDepartment={(deptId) => openDepartmentPage(deptId)}
         onCrisisDetected={() => setCrisisActive(true)}
-        onDebugAsk={(data) => setDebugLog((prev) => ({ ...prev, lastAsk: data }))}
       />
     );
   }
 
   return (
-    <div className="app-shell">
-      {/* Desktop Left Sidebar */}
-      <aside className="desktop-sidebar" aria-label="Primary navigation">
-        <div>
+    <div className="viewport-backdrop">
+      <div className="app-shell">
+        {/* Desktop Left Sidebar */}
+        <aside className="desktop-sidebar" aria-label="Primary navigation">
+          <div>
+            <div className="sidebar-brand-block">
+              <span className="brand-ring" aria-hidden="true">
+                <span className="brand-mark">
+                  <Leaf size={26} />
+                </span>
+              </span>
+              <p className="brand-title">CampusEase</p>
+              <p className="brand-tagline">Support made easy, even while you wait.</p>
+            </div>
+
+            <nav className="sidebar-nav" aria-label="Main tabs">
+              {TABS.map((tab) => {
+                const Icon = tab.icon;
+                const isCurrent = !crisisActive && journeyView === 'tab' && activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    className="sidebar-tab-btn"
+                    aria-current={isCurrent ? 'page' : undefined}
+                    onClick={() => switchTab(tab.id)}
+                  >
+                    <Icon size={19} aria-hidden="true" />
+                    <span>{tab.label}</span>
+                  </button>
+                );
+              })}
+            </nav>
+          </div>
+
+          <div className="sidebar-bottom">
+            <div className="sidebar-network-box">
+              <div className="sidebar-network-label">Campus Network</div>
+              <div>12 support teams · 0-wait self-help ready</div>
+            </div>
+
+            <div className="sidebar-utilities">
+              <button
+                type="button"
+                className="sidebar-util-btn"
+                onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
+              >
+                {theme === 'light' ? <Moon size={16} aria-hidden="true" /> : <Sun size={16} aria-hidden="true" />}
+                {theme === 'light' ? 'Dark mode' : 'Light mode'}
+              </button>
+
+              <button
+                type="button"
+                className="sidebar-util-btn"
+                onClick={restartDemo}
+              >
+                <RotateCcw size={16} aria-hidden="true" />
+                Restart demo
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        {/* Mobile Header */}
+        <header className="mobile-header">
           <div className="brand-lockup">
-            <span className="brand-mark" aria-hidden="true">
-              <Leaf size={20} />
+            <span className="brand-ring" aria-hidden="true">
+              <span className="brand-mark">
+                <Leaf size={18} />
+              </span>
             </span>
             <div>
               <p className="brand-title">CampusEase</p>
               <p className="brand-tagline">Support made easy, even while you wait.</p>
             </div>
           </div>
-
-          <nav className="sidebar-nav" aria-label="Main tabs">
-            {TABS.map((tab) => {
-              const Icon = tab.icon;
-              const isCurrent = !crisisActive && journeyView === 'tab' && activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  className="sidebar-tab-btn"
-                  aria-current={isCurrent ? 'page' : undefined}
-                  onClick={() => switchTab(tab.id)}
-                >
-                  <Icon size={19} aria-hidden="true" />
-                  <span>{tab.label}</span>
-                </button>
-              );
-            })}
-          </nav>
-        </div>
-
-        <div className="sidebar-utilities">
-          <button
-            type="button"
-            className="btn-icon"
-            style={{ justifyContent: 'flex-start' }}
-            aria-pressed={judgeView}
-            onClick={() => setJudgeView((v) => !v)}
-          >
-            <Code2 size={17} aria-hidden="true" />
-            Judge view: {judgeView ? 'On' : 'Off'}
-          </button>
-
-          <button
-            type="button"
-            className="btn-icon"
-            style={{ justifyContent: 'flex-start' }}
-            onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
-          >
-            {theme === 'light' ? <Moon size={17} aria-hidden="true" /> : <Sun size={17} aria-hidden="true" />}
-            {theme === 'light' ? 'Dark mode' : 'Light mode'}
-          </button>
-
-          <button
-            type="button"
-            className="btn-icon"
-            style={{ justifyContent: 'flex-start' }}
-            onClick={restartDemo}
-          >
-            <RotateCcw size={17} aria-hidden="true" />
-            Restart demo
-          </button>
-        </div>
-      </aside>
-
-      {/* Mobile Header */}
-      <header className="mobile-header">
-        <div className="brand-lockup">
-          <span className="brand-mark" aria-hidden="true">
-            <Leaf size={18} />
-          </span>
-          <div>
-            <p className="brand-title">CampusEase</p>
-            <p className="brand-tagline">Support made easy, even while you wait.</p>
-          </div>
-        </div>
-        <div className="header-actions">
-          <button
-            type="button"
-            className="btn-icon"
-            aria-label="Toggle judge view"
-            aria-pressed={judgeView}
-            onClick={() => setJudgeView((v) => !v)}
-          >
-            <Code2 size={17} aria-hidden="true" />
-            <span className="sr-only">Judge view</span>
-          </button>
-          <button
-            type="button"
-            className="btn-icon"
-            aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
-            onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
-          >
-            {theme === 'light' ? <Moon size={17} aria-hidden="true" /> : <Sun size={17} aria-hidden="true" />}
-          </button>
-          <button
-            type="button"
-            className="btn-icon"
-            aria-label="Restart demo"
-            onClick={restartDemo}
-          >
-            <RotateCcw size={17} aria-hidden="true" />
-          </button>
-        </div>
-      </header>
-
-      {/* Main Content + Footer */}
-      <div className="main-column">
-        <main className="main-content" id="main-content">
-          {renderMainContent()}
-          {judgeView && <JudgeViewPanel debugLog={debugLog} />}
-        </main>
-
-        <footer className="app-footer">
-          CampusEase prototype: all data is placeholder. AI suggestions are not professional advice.
-        </footer>
-      </div>
-
-      {/* Mobile Bottom Tab Bar */}
-      <nav className="mobile-bottom-nav" aria-label="Mobile navigation tabs">
-        {TABS.map((tab) => {
-          const Icon = tab.icon;
-          const isCurrent = !crisisActive && journeyView === 'tab' && activeTab === tab.id;
-          return (
+          <div className="header-actions">
             <button
-              key={tab.id}
               type="button"
-              className="mobile-tab-btn"
-              aria-current={isCurrent ? 'page' : undefined}
-              onClick={() => switchTab(tab.id)}
+              className="btn-icon"
+              aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+              onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
             >
-              <Icon size={20} aria-hidden="true" />
-              <span>{tab.mobileLabel}</span>
+              {theme === 'light' ? <Moon size={17} aria-hidden="true" /> : <Sun size={17} aria-hidden="true" />}
             </button>
-          );
-        })}
-      </nav>
+            <button
+              type="button"
+              className="btn-icon"
+              aria-label="Restart demo"
+              onClick={restartDemo}
+            >
+              <RotateCcw size={17} aria-hidden="true" />
+            </button>
+          </div>
+        </header>
+
+        {/* Main Content + Footer */}
+        <div className="main-column">
+          <main className="main-content" id="main-content">
+            {renderMainContent()}
+          </main>
+
+          <footer className="app-footer">
+            CampusEase prototype: all data is placeholder. AI suggestions are not professional advice.
+          </footer>
+        </div>
+
+        {/* Mobile Bottom Tab Bar */}
+        <nav className="mobile-bottom-nav" aria-label="Mobile navigation tabs">
+          {TABS.map((tab) => {
+            const Icon = tab.icon;
+            const isCurrent = !crisisActive && journeyView === 'tab' && activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                className="mobile-tab-btn"
+                aria-current={isCurrent ? 'page' : undefined}
+                onClick={() => switchTab(tab.id)}
+              >
+                <Icon size={20} aria-hidden="true" />
+                <span>{tab.mobileLabel}</span>
+              </button>
+            );
+          })}
+        </nav>
+      </div>
     </div>
   );
 }

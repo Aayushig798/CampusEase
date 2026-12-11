@@ -13,8 +13,7 @@ export default function BookingView({
   onConfirmBooking,
   onOpenWhileWaiting,
   onBack,
-  onCrisisDetected,
-  onDebugSummary
+  onCrisisDetected
 }) {
   const advisor = dept?.advisors?.[0];
   const isNow = talkTiming === 'Now';
@@ -36,7 +35,6 @@ export default function BookingView({
         mood: postAudioMood,
         departmentName: dept.name
       });
-      onDebugSummary(data);
       if (data.crisis) {
         onCrisisDetected();
         return;

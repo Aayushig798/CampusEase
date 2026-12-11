@@ -13,8 +13,7 @@ export default function AskTab({
   messages,
   setMessages,
   onOpenDepartment,
-  onCrisisDetected,
-  onDebugAsk
+  onCrisisDetected
 }) {
   const [question, setQuestion] = useState('');
   const [loading, setLoading] = useState(false);
@@ -28,7 +27,6 @@ export default function AskTab({
     setLoading(true);
     try {
       const data = await postAsk({ question: clean });
-      onDebugAsk(data);
       if (data.crisis) {
         onCrisisDetected();
         return;
