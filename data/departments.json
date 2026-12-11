@@ -1,0 +1,689 @@
+{
+  "university": "Oakridge Mid-Sized University (Placeholder)",
+  "departments": [
+    {
+      "id": "academic-advising",
+      "name": "Academic Advising",
+      "shortDescription": "Help with exam stress, assignment extensions, course load, academic standing, and study planning.",
+      "whatWeHelpWith": [
+        "Exam stress, module overload, and study recovery plans",
+        "Assignment extensions and Mitigating Circumstances applications",
+        "Changing modules, repeating assessments, or temporary deferral",
+        "Connecting academic adjustments with personal circumstances"
+      ],
+      "waitTime": "Typical wait: 2–3 weeks (24–48h triage slots held for urgent exam/deadline cases)",
+      "openingHours": "Mon–Fri, 9:00 AM – 5:30 PM",
+      "contacts": {
+        "email": "advising@oakridge-placeholder.edu",
+        "phone": "+91 000-101-1101 (Placeholder)",
+        "location": "Founders Hall, Room 104",
+        "walkInHours": "Tue & Thu, 1:00 PM – 3:00 PM"
+      },
+      "whatToExpect": "A calm 25-minute conversation to map out upcoming deadlines, review extension or deferral options, and agree on one realistic next step—no judgement.",
+      "keywords": ["exam", "exams", "stress", "study", "focus", "extension", "deadline", "deferral", "course", "grades", "academic", "mitigating", "fail"],
+      "immediateTools": ["extension-checklist", "breathing", "money-help", "peer-chat", "emergency"],
+      "policies": [
+        {
+          "id": "ext-mitigating",
+          "title": "Extension & Mitigating Circumstances",
+          "summary": "Up to 7 calendar days self-certified extension for coursework, or formal Mitigating Circumstances for exams when unexpected illness, bereavement, or acute stress strikes.",
+          "fullText": "Students experiencing sudden illness, acute mental health distress, caring emergencies, or bereavement may request a 7-calendar-day coursework extension via the Student Portal before the deadline without upfront medical evidence for one request per term. For exam deferrals or extensions beyond 7 days, submit a Mitigating Circumstances (MC) form within 5 working days of the assessment date along with a brief supporting statement from Academic Advising, Student Health, or Counselling. Approved MC claims allow uncapped first-attempt resits in the next assessment window."
+        },
+        {
+          "id": "academic-deferral",
+          "title": "Deferral & Temporary Intermission",
+          "summary": "Pause studies for one semester or academic year with guaranteed seat return and tuition freeze.",
+          "fullText": "If ongoing health, financial, or personal pressures make continuing the term unmanageable, students may apply for a voluntary Academic Deferral (Intermission) up to Week 10 of semester. Tuition billed for uncompleted modules is held as credit for the return term, and your student status remains preserved. Meet an Academic Advisor first so visa, accommodation, and financial aid impacts are checked together."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I get an extension if my exam or deadline is in 48 hours?",
+          "a": "Yes. You can submit a 7-day self-certified coursework extension before the deadline, or file a Mitigating Circumstances request within 5 working days of an exam. Academic Advising can help prepare your supporting note within 24 hours."
+        },
+        {
+          "q": "Will asking for an extension cap my grade?",
+          "a": "No. Approved 7-day extensions and approved Mitigating Circumstances claims are marked uncapped as a first attempt."
+        }
+      ],
+      "advisors": [
+        {
+          "id": "adv-meera",
+          "name": "Dr. Meera Krishnan (Placeholder)",
+          "role": "Senior Academic Advisor — 2nd Year Support",
+          "bio": "Helps undergraduates untangle exam pressure, module choices, and Mitigating Circumstances paperwork.",
+          "languages": ["English", "Hindi", "Tamil"]
+        }
+      ],
+      "slots": {
+        "today": ["Today, 3:30 PM (15 min triage)", "Today, 4:45 PM (25 min)"],
+        "within48h": ["Tomorrow, 10:30 AM", "Tomorrow, 2:15 PM", "Day after, 11:00 AM"],
+        "cancelledEarlierSlot": "Tomorrow, 9:15 AM (newly opened cancellation slot)"
+      }
+    },
+    {
+      "id": "financial-aid",
+      "name": "Financial Aid",
+      "shortDescription": "Tuition fee instalments, emergency hardship bursaries, short-term loans, and budgeting support.",
+      "whatWeHelpWith": [
+        "Splitting tuition fees into manageable monthly instalments",
+        "Non-repayable Emergency Hardship Grants for unexpected financial strain",
+        "Interest-free 48-hour short-term bridge loans for rent or essentials",
+        "Scholarship renewal appeals when grades drop due to difficult circumstances"
+      ],
+      "waitTime": "Typical wait: 1–2 weeks (48-hour priority review for urgent fee holds)",
+      "openingHours": "Mon–Fri, 9:30 AM – 5:00 PM",
+      "contacts": {
+        "email": "finaid@oakridge-placeholder.edu",
+        "phone": "+91 000-101-1102 (Placeholder)",
+        "location": "Student Hub, Ground Floor, Desk 3",
+        "walkInHours": "Mon, Wed & Fri, 10:00 AM – 12:30 PM"
+      },
+      "whatToExpect": "A confidential 20-minute review of your fee schedule and living expenses. You will not be judged or turned away for late payments—we pause late-fee penalties while reviewing your plan.",
+      "keywords": ["money", "fee", "fees", "tuition", "instalment", "installment", "rent", "broke", "hardship", "bursary", "loan", "scholarship", "finance", "financial", "afford", "pay"],
+      "immediateTools": ["money-help", "breathing", "extension-checklist", "peer-chat", "emergency"],
+      "policies": [
+        {
+          "id": "fee-instalment-hardship",
+          "title": "Fee Instalment & Hardship",
+          "summary": "Split semester tuition into 3 or 4 interest-free instalments and access emergency hardship grants up to ₹25,000 (placeholder).",
+          "fullText": "Under the Fee Instalment & Hardship Policy, any enrolled student experiencing financial strain may request to split semester tuition into 3 or 4 equal monthly instalments with zero administrative surcharge. Applying automatically places a 14-day hold on late-payment penalties and portal blocks. In addition, the Emergency Hardship Fund awards non-repayable grants of ₹5,000 to ₹25,000 (placeholder) for essential living costs, medical bills, or urgent travel, reviewed within 5 working days (48 hours for acute emergencies)."
+        },
+        {
+          "id": "fee-confidentiality-holds",
+          "title": "Financial Holds & Exam Access Protection",
+          "summary": "Students with an active Financial Aid payment plan are never barred from sitting exams.",
+          "fullText": "Once a student has booked a Financial Aid review or signed an approved instalment schedule, Registry lifts examination and library holds immediately. Late-fee notifications are paused while an application is under assessment."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I split my tuition fees into instalments if the deadline already passed?",
+          "a": "Yes. Contact Financial Aid to set up a 3- or 4-part instalment plan; submitting a request pauses late fees for 14 days while your plan is approved."
+        },
+        {
+          "q": "Do I have to pay back an Emergency Hardship Grant?",
+          "a": "No. Hardship grants are non-repayable awards; only short-term bridge loans require repayment later in the term."
+        }
+      ],
+      "advisors": [
+        {
+          "id": "adv-arjun",
+          "name": "Arjun Deshmukh (Placeholder)",
+          "role": "Student Funding & Hardship Officer",
+          "bio": "Specialises in flexible fee instalment plans, emergency grants, and keeping exam access open during financial stress.",
+          "languages": ["English", "Hindi", "Marathi"]
+        }
+      ],
+      "slots": {
+        "today": ["Today, 2:45 PM (20 min)", "Today, 4:15 PM (20 min)"],
+        "within48h": ["Tomorrow, 11:00 AM", "Tomorrow, 3:30 PM", "Day after, 10:00 AM"],
+        "cancelledEarlierSlot": "Tomorrow, 9:30 AM (newly opened cancellation slot)"
+      }
+    },
+    {
+      "id": "counselling-wellbeing",
+      "name": "Counselling & Wellbeing",
+      "shortDescription": "Confidential emotional support, anxiety & sleep strategies, stress counselling, and rapid triage.",
+      "whatWeHelpWith": [
+        "Overwhelming stress, anxiety, low mood, and panic",
+        "Sleep difficulties, burnout, and feeling unable to cope",
+        "Loneliness, relationship strain, and homesickness",
+        "Single-session problem solving while waiting for ongoing counselling"
+      ],
+      "waitTime": "Typical wait: 3 weeks for ongoing therapy (same-day / 48h triage & 0-wait tools available)",
+      "openingHours": "Mon–Fri, 8:30 AM – 6:30 PM",
+      "contacts": {
+        "email": "wellbeing@oakridge-placeholder.edu",
+        "phone": "+91 000-101-1103 (Placeholder)",
+        "location": "Willow Cottage, North Quad",
+        "walkInHours": "Mon–Fri, 12:00 PM – 2:00 PM (Triage Drop-In)"
+      },
+      "whatToExpect": "A warm, private 25-minute first conversation where you set the pace. You will not be forced to share everything at once, and your academic department is never notified without your written consent.",
+      "keywords": ["stress", "stressed", "anxiety", "anxious", "overwhelmed", "sleep", "insomnia", "lonely", "loneliness", "sad", "depressed", "panic", "cry", "burnout", "mental", "wellbeing", "counselling", "counseling", "homesick", "coping"],
+      "immediateTools": ["breathing", "peer-chat", "extension-checklist", "money-help", "emergency"],
+      "policies": [
+        {
+          "id": "counselling-confidentiality",
+          "title": "Confidentiality",
+          "summary": "Counselling notes are strictly private and never appear on your academic transcript or get shared with lecturers or parents.",
+          "fullText": "Under the Campus Confidentiality Policy, everything discussed with Counselling & Wellbeing is held in strict confidence inside encrypted clinical records separate from academic files. Nothing is shared with professors, Academic Advising, Registry, or family members without your explicit written consent. The only exception is an immediate, serious risk of harm to yourself or someone else, in which case we work with you transparently to keep you safe."
+        },
+        {
+          "id": "triage-wait-support",
+          "title": "Rapid Triage & While-You-Wait Care",
+          "summary": "Students waiting for 1-to-1 sessions receive a 48-hour check-in, single-session consultations, and priority rebooking for cancelled slots.",
+          "fullText": "While typical ongoing counselling waits are up to 3 weeks due to high demand (+40% referrals), every student receives an initial triage option within 24–48 hours, automated Day 2 and Day 7 wellbeing check-ins, and immediate escalation to the earliest cancelled slot if distress increases."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Will my professors or parents know if I visit Counselling & Wellbeing?",
+          "a": "No. Sessions are strictly confidential and never appear on your transcript or get shared with lecturers or parents without your explicit consent."
+        },
+        {
+          "q": "Do I have to wait 3 weeks just to talk to someone once?",
+          "a": "No. While ongoing therapy can take up to 3 weeks, single-session triage slots are held within 24–48 hours, and same-day walk-in triage runs 12–2 PM."
+        }
+      ],
+      "advisors": [
+        {
+          "id": "adv-sana",
+          "name": "Sana Patel, MSc (Placeholder)",
+          "role": "Wellbeing Triage Counsellor",
+          "bio": "Supports students navigating exam anxiety, sleep disruption, and overwhelming multi-pressure weeks.",
+          "languages": ["English", "Hindi", "Gujarati"]
+        }
+      ],
+      "slots": {
+        "today": ["Today, 2:15 PM (25 min triage)", "Today, 5:00 PM (25 min triage)"],
+        "within48h": ["Tomorrow, 10:00 AM", "Tomorrow, 4:00 PM", "Day after, 1:30 PM"],
+        "cancelledEarlierSlot": "Today, 6:00 PM (newly opened cancellation slot)"
+      }
+    },
+    {
+      "id": "accommodation",
+      "name": "Accommodation",
+      "shortDescription": "University halls, roommate mediation, maintenance emergencies, tenancy disputes, and emergency housing.",
+      "whatWeHelpWith": [
+        "Roommate conflict, noise issues, and quiet-zone room moves",
+        "Urgent heating, plumbing, or lock repairs in halls",
+        "Private landlord deposit or contract questions",
+        "Short-term emergency housing if a living situation becomes unsafe"
+      ],
+      "waitTime": "Typical wait: 3–5 days (same-day response for safety or maintenance emergencies)",
+      "openingHours": "Mon–Fri, 9:00 AM – 5:00 PM (24/7 Hall Warden on duty)",
+      "contacts": {
+        "email": "housing@oakridge-placeholder.edu",
+        "phone": "+91 000-101-1104 (Placeholder)",
+        "location": "Residence Office, Maple Court",
+        "walkInHours": "Mon–Thu, 11:00 AM – 3:00 PM"
+      },
+      "whatToExpect": "A practical 20-minute meeting to review your housing contract, log urgent maintenance, or arrange confidential mediation or a room transfer.",
+      "keywords": ["room", "accommodation", "housing", "hall", "halls", "dorm", "roommate", "flatmate", "landlord", "noise", "rent", "lease", "deposit", "eviction", "move"],
+      "immediateTools": ["breathing", "money-help", "peer-chat", "emergency", "extension-checklist"],
+      "policies": [
+        {
+          "id": "room-transfer-welfare",
+          "title": "Welfare Room Transfer Policy",
+          "summary": "Fee-free room moves when noise, conflict, or health needs affect sleep or safety.",
+          "fullText": "Students experiencing severe noise disruption, interpersonal conflict, harassment, or medical needs in university halls may request a Welfare Room Transfer with zero transfer fees. Mediation is optional and never mandatory if safety or wellbeing is at risk. Accommodation aims to offer an alternative room within 5 working days (same-day emergency room for safety risks)."
+        },
+        {
+          "id": "emergency-accommodation",
+          "title": "Emergency Short-Term Housing",
+          "summary": "Up to 14 nights of emergency campus housing for sudden homelessness or unsafe off-campus tenancies.",
+          "fullText": "Any student facing sudden eviction, unsafe living conditions, or loss of off-campus housing may access up to 14 nights of emergency guest accommodation at no upfront cost while Financial Aid and Accommodation arrange a stable longer-term placement."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I switch rooms if my flatmate situation is harming my sleep?",
+          "a": "Yes. Under the Welfare Room Transfer Policy, transfer fees are waived when wellbeing or sleep is affected."
+        }
+      ],
+      "advisors": [
+        {
+          "id": "adv-daniel",
+          "name": "Daniel Okafor (Placeholder)",
+          "role": "Residential Welfare Coordinator",
+          "bio": "Helps students resolve hall conflicts, arrange quiet-room moves, and review off-campus leases.",
+          "languages": ["English"]
+        }
+      ],
+      "slots": {
+        "today": ["Today, 3:00 PM (20 min)", "Today, 4:30 PM (20 min)"],
+        "within48h": ["Tomorrow, 9:45 AM", "Tomorrow, 2:00 PM", "Day after, 11:30 AM"],
+        "cancelledEarlierSlot": "Tomorrow, 8:45 AM (newly opened cancellation slot)"
+      }
+    },
+    {
+      "id": "student-health",
+      "name": "Student Health",
+      "shortDescription": "On-campus GP & nurse appointments, medical certificates for exams, prescriptions, and sleep/fatigue checks.",
+      "whatWeHelpWith": [
+        "Same-day nurse triage for physical illness, fever, or exhaustion",
+        "Medical notes supporting exam Mitigating Circumstances",
+        "Chronic condition management, prescriptions, and sexual health",
+        "Blood tests and medical screening for persistent fatigue or insomnia"
+      ],
+      "waitTime": "Typical wait: 2–4 days (same-day urgent nurse slots released at 8:30 AM)",
+      "openingHours": "Mon–Fri, 8:30 AM – 6:00 PM; Sat, 9:30 AM – 1:00 PM",
+      "contacts": {
+        "email": "healthcentre@oakridge-placeholder.edu",
+        "phone": "+91 000-101-1105 (Placeholder)",
+        "location": "Campus Health Clinic, Elm Avenue",
+        "walkInHours": "Mon–Fri, 8:30 AM – 10:30 AM (Urgent Nurse Triage)"
+      },
+      "whatToExpect": "A respectful clinical check-in with a campus nurse or GP. Medical records remain confidential and separate from university academic records.",
+      "keywords": ["health", "sick", "ill", "illness", "doctor", "gp", "nurse", "pain", "fever", "headache", "tired", "fatigue", "sleep", "medical", "prescription", "clinic"],
+      "immediateTools": ["breathing", "extension-checklist", "emergency", "peer-chat", "money-help"],
+      "policies": [
+        {
+          "id": "medical-evidence-exams",
+          "title": "Medical Notes for Exams & Extensions",
+          "summary": "Campus clinicians can issue same-day supporting medical letters for Mitigating Circumstances at no charge.",
+          "fullText": "Registered students seen at the Campus Health Clinic during an acute physical or mental health episode can request a free Medical Evidence Letter confirming the dates affected—without disclosing sensitive diagnostic details—for submission to Academic Advising or Registry."
+        },
+        {
+          "id": "health-confidentiality",
+          "title": "Patient Confidentiality & Consent",
+          "summary": "Health records are legally protected and never shared with faculty or family without consent.",
+          "fullText": "All consultations, prescriptions, and test results at Student Health are strictly confidential under clinical privacy standards. Staff will never inform academic departments or emergency contacts unless you sign a release or face an immediate life-threatening emergency."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Do I have to pay for a medical certificate for a missed exam?",
+          "a": "No. Registered students receive supporting Medical Evidence Letters for Mitigating Circumstances free of charge."
+        }
+      ],
+      "advisors": [
+        {
+          "id": "adv-priya",
+          "name": "Nurse Priya Nair (Placeholder)",
+          "role": "Lead Triage Nurse",
+          "bio": "Conducts rapid health checks, sleep/fatigue assessments, and issues confidential medical notes when needed.",
+          "languages": ["English", "Malayalam", "Hindi"]
+        }
+      ],
+      "slots": {
+        "today": ["Today, 2:00 PM (15 min)", "Today, 4:00 PM (15 min)"],
+        "within48h": ["Tomorrow, 9:00 AM", "Tomorrow, 1:45 PM", "Day after, 10:30 AM"],
+        "cancelledEarlierSlot": "Today, 5:15 PM (newly opened cancellation slot)"
+      }
+    },
+    {
+      "id": "disability-inclusion",
+      "name": "Disability & Inclusion",
+      "shortDescription": "Exam adjustments (extra time, quiet room), ADHD/dyslexia screening, chronic health plans, and assistive tech.",
+      "whatWeHelpWith": [
+        "Individual Support Plans for extra exam time, rest breaks, or separate rooms",
+        "Support for ADHD, autism, dyslexia, chronic illness, and mental health conditions",
+        "Assistive software, recorded lectures, and ergonomic seating",
+        "Temporary adjustments following an injury or sudden diagnosis"
+      ],
+      "waitTime": "Typical wait: 1–2 weeks (provisional exam adjustments available faster)",
+      "openingHours": "Mon–Fri, 9:00 AM – 5:00 PM",
+      "contacts": {
+        "email": "inclusion@oakridge-placeholder.edu",
+        "phone": "+91 000-101-1106 (Placeholder)",
+        "location": "Student Hub, Floor 2, Suite 210",
+        "walkInHours": "Tue & Thu, 11:00 AM – 1:00 PM"
+      },
+      "whatToExpect": "A collaborative 30-minute conversation focused on practical barriers in lectures or exams—not a test you have to pass. Bring any documents you have, or start without them.",
+      "keywords": ["disability", "adhd", "dyslexia", "autism", "focus", "concentration", "extra time", "adjustment", "adjustments", "accommodations", "chronic", "neurodivergent", "learning", "quiet room"],
+      "immediateTools": ["extension-checklist", "breathing", "peer-chat", "money-help", "emergency"],
+      "policies": [
+        {
+          "id": "reasonable-adjustments",
+          "title": "Reasonable Adjustments",
+          "summary": "Guaranteed exam and classroom adjustments (25% extra time, rest breaks, quiet rooms, deadline flexibility) via an Individual Support Plan.",
+          "fullText": "Under the Reasonable Adjustments Policy, students with documented disabilities, neurodivergence (ADHD, dyslexia, autism), chronic physical illnesses, or long-term mental health conditions are entitled to an Individual Support Plan (ISP). Common adjustments include 25% extra exam time, supervised rest breaks, smaller or quiet exam venues, permission to record lectures, and automatic 5-day coursework flexibility. Provisional adjustments can be activated for 1 term while diagnostic paperwork is being gathered."
+        },
+        {
+          "id": "inclusive-assessment",
+          "title": "Provisional Exam Access Without Full Paperwork",
+          "summary": "Interim exam support can be put in place while waiting for specialist assessments.",
+          "fullText": "If you are currently on a waiting list for an ADHD, learning difference, or medical assessment within 4 weeks of exams, Disability & Inclusion can grant a one-term Provisional Adjustment Plan based on an advisor screening conversation."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How do I request disability or exam adjustments?",
+          "a": "Book a 30-minute meeting with Disability & Inclusion to create an Individual Support Plan. Even if you are waiting for formal documentation, provisional adjustments can be arranged for one term."
+        }
+      ],
+      "advisors": [
+        {
+          "id": "adv-samira",
+          "name": "Samira Khan (Placeholder)",
+          "role": "Inclusion & Adjustments Specialist",
+          "bio": "Sets up Individual Support Plans, exam quiet-room access, and focus/study tools.",
+          "languages": ["English", "Urdu", "Hindi"]
+        }
+      ],
+      "slots": {
+        "today": ["Today, 3:15 PM (30 min)", "Today, 4:45 PM (30 min)"],
+        "within48h": ["Tomorrow, 11:30 AM", "Tomorrow, 3:00 PM", "Day after, 9:30 AM"],
+        "cancelledEarlierSlot": "Tomorrow, 10:00 AM (newly opened cancellation slot)"
+      }
+    },
+    {
+      "id": "international-services",
+      "name": "International Student Services",
+      "shortDescription": "Visa compliance, work-hour rules, BRP/permit renewals, cultural transition, and overseas banking/healthcare.",
+      "whatWeHelpWith": [
+        "Student visa renewals, extensions, and attendance compliance",
+        "Clarifying part-time work hour limits during term and holidays",
+        "Navigating homesickness, culture shock, and local registration",
+        "Emergency travel letters during family crises abroad"
+      ],
+      "waitTime": "Typical wait: 3–5 days (same-day advice for urgent visa deadlines)",
+      "openingHours": "Mon–Fri, 9:00 AM – 5:00 PM",
+      "contacts": {
+        "email": "global@oakridge-placeholder.edu",
+        "phone": "+91 000-101-1107 (Placeholder)",
+        "location": "Global Commons, Room 12",
+        "walkInHours": "Mon & Wed, 1:30 PM – 4:00 PM"
+      },
+      "whatToExpect": "Clear, jargon-free guidance on visa rules and university letters, without scary guesswork. Please bring your passport/visa dates if handy.",
+      "keywords": ["visa", "international", "passport", "immigration", "permit", "homesick", "adjusting", "culture", "abroad", "travel", "work hours", "sponsorship"],
+      "immediateTools": ["breathing", "peer-chat", "money-help", "extension-checklist", "emergency"],
+      "policies": [
+        {
+          "id": "visa-intermission-impact",
+          "title": "Visa Compliance & Authorised Absence",
+          "summary": "Protects visa sponsorship during approved medical leave or short emergency travel abroad.",
+          "fullText": "International students needing emergency travel home or reduced study load due to verified health or family emergencies must request Authorised Absence through International Student Services before departure. Approved absences up to 21 days preserve active visa sponsorship; longer deferrals require a scheduled visa pause and fresh CAS/sponsorship letter upon return."
+        },
+        {
+          "id": "international-work-limits",
+          "title": "Term-Time Work & Financial Letters",
+          "summary": "Official enrolment confirmation letters issued within 24 hours for banking, renting, and visa checks.",
+          "fullText": "International Student Services issues verified status letters for local bank accounts, guarantor-free housing references, and visa renewals within 1 working day. Advisors also review how academic extensions or resits affect permitted weekly work hours."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Will taking a short break or deferring an exam cancel my student visa?",
+          "a": "Not automatically—an approved Mitigating Circumstances resit keeps sponsorship active, whereas full intermission requires a coordinated visa pause."
+        }
+      ],
+      "advisors": [
+        {
+          "id": "adv-wei",
+          "name": "Wei Lin (Placeholder)",
+          "role": "Senior International Advisor",
+          "bio": "Advises on student visas, authorised travel, and settling into campus life far from home.",
+          "languages": ["English", "Mandarin"]
+        }
+      ],
+      "slots": {
+        "today": ["Today, 2:30 PM (20 min)", "Today, 4:00 PM (20 min)"],
+        "within48h": ["Tomorrow, 10:15 AM", "Tomorrow, 2:45 PM", "Day after, 1:00 PM"],
+        "cancelledEarlierSlot": "Tomorrow, 9:00 AM (newly opened cancellation slot)"
+      }
+    },
+    {
+      "id": "careers",
+      "name": "Careers",
+      "shortDescription": "Internships, CV reviews, part-time campus jobs, career uncertainty, and graduate applications.",
+      "whatWeHelpWith": [
+        "Feeling overwhelmed or unsure about career direction in 2nd year",
+        "Finding paid part-time campus jobs that fit around lectures",
+        "CV, cover letter, and internship interview prep",
+        "Handling rejection fatigue and confidence after setbacks"
+      ],
+      "waitTime": "Typical wait: 4–7 days",
+      "openingHours": "Mon–Fri, 9:30 AM – 5:00 PM",
+      "contacts": {
+        "email": "careers@oakridge-placeholder.edu",
+        "phone": "+91 000-101-1108 (Placeholder)",
+        "location": "Enterprise Wing, Room 202",
+        "walkInHours": "Tue & Thu, 2:00 PM – 4:00 PM (15-min CV checks)"
+      },
+      "whatToExpect": "A relaxed 20-minute chat focused on where you are right now—you do not need a polished CV or a 5-year plan before coming in.",
+      "keywords": ["career", "careers", "job", "jobs", "internship", "cv", "resume", "interview", "future", "placement", "part-time", "work"],
+      "immediateTools": ["breathing", "money-help", "peer-chat", "extension-checklist", "emergency"],
+      "policies": [
+        {
+          "id": "campus-job-priority",
+          "title": "Student Employment & Fair Hours Policy",
+          "summary": "On-campus jobs cap shifts at 15 hours/week during term and guarantee exam-week flexibility.",
+          "fullText": "All university-employed Student Ambassador, Library Assistant, and Peer Mentor roles are governed by the Fair Hours Policy: shifts are capped at 15 hours per week during teaching terms and supervisors must grant unpaid exam-period shift swaps with 48 hours' notice."
+        },
+        {
+          "id": "internship-bursary",
+          "title": "Unpaid Placement & Travel Stipend",
+          "summary": "Micro-grants up to ₹10,000 (placeholder) to cover travel or interview costs for low-income students.",
+          "fullText": "Undergraduate students offered unpaid or low-paid summer internships, or travelling to out-of-city assessment centres, may claim up to ₹10,000 (placeholder) from the Career Access Fund upon submitting offer confirmation."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I get a part-time campus job that won't clash with exams?",
+          "a": "Yes. Campus roles under the Fair Hours Policy cap shifts at 15 hours/week and allow exam-week shift swaps."
+        }
+      ],
+      "advisors": [
+        {
+          "id": "adv-rohan",
+          "name": "Rohan Verma (Placeholder)",
+          "role": "2nd-Year Career Coach",
+          "bio": "Helps students explore options without pressure and connect with flexible paid campus work.",
+          "languages": ["English", "Hindi"]
+        }
+      ],
+      "slots": {
+        "today": ["Today, 3:45 PM (20 min)", "Today, 4:30 PM (20 min)"],
+        "within48h": ["Tomorrow, 11:15 AM", "Tomorrow, 3:15 PM", "Day after, 2:00 PM"],
+        "cancelledEarlierSlot": "Tomorrow, 10:15 AM (newly opened cancellation slot)"
+      }
+    },
+    {
+      "id": "library-study",
+      "name": "Library & Study Support",
+      "shortDescription": "Focus strategies, essay structure, referencing, exam revision timetables, and quiet study bookings.",
+      "whatWeHelpWith": [
+        "Breaking down overwhelming exam revision into small daily blocks",
+        "Overcoming writer's block, procrastination, and focus loss",
+        "Academic writing, citations, and maths/stats drop-ins",
+        "Booking quiet individual study pods and laptop loans"
+      ],
+      "waitTime": "Typical wait: 1–3 days",
+      "openingHours": "Mon–Sun, 8:00 AM – 10:00 PM (Study Skills desk: Mon–Fri 10 AM – 5 PM)",
+      "contacts": {
+        "email": "studyskills@oakridge-placeholder.edu",
+        "phone": "+91 000-101-1109 (Placeholder)",
+        "location": "Central Library, Floor 1, Learning Commons",
+        "walkInHours": "Mon–Fri, 1:00 PM – 4:00 PM"
+      },
+      "whatToExpect": "A practical 20-minute coaching session where you bring one sticky assignment or exam topic and leave with a realistic 7-day study plan.",
+      "keywords": ["study", "library", "focus", "concentrate", "concentration", "revision", "essay", "writing", "procrastination", "books", "laptop", "quiet", "exam"],
+      "immediateTools": ["breathing", "extension-checklist", "peer-chat", "money-help", "emergency"],
+      "policies": [
+        {
+          "id": "fine-amnesty-laptop",
+          "title": "Short-Term Laptop Loans & Fine Waiver",
+          "summary": "Borrow a free laptop for up to 14 days and request automatic late-fine waivers during illness or financial hardship.",
+          "fullText": "Students experiencing device breakdown or financial hardship may borrow a Study Support laptop for 14 days (renewable once) free of charge. Overdue library fines incurred during verified illness, exam stress, or Mitigating Circumstances windows are waived on request at the Learning Commons desk."
+        },
+        {
+          "id": "academic-skills-confidential",
+          "title": "Non-Evaluative Study Coaching",
+          "summary": "Study Skills coaches never grade your work or report struggles to lecturers.",
+          "fullText": "1-to-1 sessions with Library & Study Support are purely developmental. Coaches help with structure, focus routines, and revision scheduling without proofreading for marks or sharing attendance with academic departments."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I borrow a laptop if mine broke before exams?",
+          "a": "Yes. Central Library offers free 14-day laptop loans for enrolled students."
+        }
+      ],
+      "advisors": [
+        {
+          "id": "adv-claire",
+          "name": "Claire Bennett (Placeholder)",
+          "role": "Academic Skills Tutor",
+          "bio": "Specialises in low-stress exam revision plans and rebuilding focus when everything feels urgent.",
+          "languages": ["English"]
+        }
+      ],
+      "slots": {
+        "today": ["Today, 2:00 PM (20 min)", "Today, 4:15 PM (20 min)"],
+        "within48h": ["Tomorrow, 10:45 AM", "Tomorrow, 1:30 PM", "Day after, 3:00 PM"],
+        "cancelledEarlierSlot": "Tomorrow, 9:30 AM (newly opened cancellation slot)"
+      }
+    },
+    {
+      "id": "it-support",
+      "name": "IT Support",
+      "shortDescription": "Portal logins, exam submission uploads, campus Wi-Fi, MFA resets, and software access.",
+      "whatWeHelpWith": [
+        "Locked student portal or LMS (exam upload) accounts",
+        "MFA / two-factor resets after losing a phone",
+        "Emergency exam-day submission troubleshooting & timestamps",
+        "Free student software licenses and campus Wi-Fi setup"
+      ],
+      "waitTime": "Typical wait: Same day (under 2 hours for live exam-upload issues)",
+      "openingHours": "Mon–Fri, 8:00 AM – 7:00 PM; Sat, 10:00 AM – 2:00 PM",
+      "contacts": {
+        "email": "ithelp@oakridge-placeholder.edu",
+        "phone": "+91 000-101-1110 (Placeholder)",
+        "location": "Central Library, Ground Floor Tech Bar",
+        "walkInHours": "Mon–Fri, 9:00 AM – 5:30 PM"
+      },
+      "whatToExpect": "Fast, no-jargon troubleshooting—either remote screen-share or at the Tech Bar—plus a timestamped ticket if an outage delayed your submission.",
+      "keywords": ["it", "wifi", "login", "password", "portal", "upload", "submit", "laptop", "email", "mfa", "tech", "computer", "error", "broken"],
+      "immediateTools": ["extension-checklist", "breathing", "peer-chat", "money-help", "emergency"],
+      "policies": [
+        {
+          "id": "tech-disruption-ticket",
+          "title": "Assessment Technical Disruption Verification",
+          "summary": "Timestamped IT incident tickets serve as valid proof if portal outages block an online exam upload.",
+          "fullText": "If university systems, campus Wi-Fi, or the online submission portal fail within 2 hours of a deadline, logging an IT Support ticket immediately creates a timestamped Technical Disruption Record. Academic Advising and Registry accept this record as automatic grounds for a penalty-free late submission window."
+        },
+        {
+          "id": "software-accessibility-it",
+          "title": "Student Software & MFA Recovery",
+          "summary": "Same-day account recovery and free access to productivity and assistive software.",
+          "fullText": "Students locked out due to a lost device or password issue can verify student ID at the Tech Bar or via video check for same-day MFA reset. Free assistive tools (screen readers, voice-to-text, focus timers) are provisioned to all student accounts."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "What if the portal crashed while I tried to upload my assignment?",
+          "a": "Open an IT Support ticket right away—the timestamped Technical Disruption Record protects you from late penalties."
+        }
+      ],
+      "advisors": [
+        {
+          "id": "adv-kabir",
+          "name": "Kabir Mehta (Placeholder)",
+          "role": "Lead Student Tech Advisor",
+          "bio": "Fixes urgent portal locks, MFA issues, and exam upload timestamps quickly.",
+          "languages": ["English", "Hindi"]
+        }
+      ],
+      "slots": {
+        "today": ["Today, 1:45 PM (15 min)", "Today, 3:30 PM (15 min)"],
+        "within48h": ["Tomorrow, 9:15 AM", "Tomorrow, 12:00 PM", "Day after, 10:00 AM"],
+        "cancelledEarlierSlot": "Today, 5:45 PM (newly opened cancellation slot)"
+      }
+    },
+    {
+      "id": "student-union-peer",
+      "name": "Student Union / Peer Support",
+      "shortDescription": "Trained student peer listeners, loneliness & settling-in support, society connections, and independent advocacy.",
+      "whatWeHelpWith": [
+        "Feeling lonely, isolated, or out of place on campus",
+        "Talking to a trained fellow student who understands 2nd-year pressure",
+        "Independent academic appeal accompaniment (someone in your corner)",
+        "Low-pressure social meetups, study buddies, and food pantry access"
+      ],
+      "waitTime": "Typical wait: Same day – 2 days (evening peer drop-in available)",
+      "openingHours": "Mon–Fri, 10:00 AM – 8:00 PM",
+      "contacts": {
+        "email": "peersupport@oakridge-su-placeholder.edu",
+        "phone": "+91 000-101-1111 (Placeholder)",
+        "location": "Student Union Building, Lounge 2B",
+        "walkInHours": "Mon–Thu, 4:00 PM – 7:30 PM (Peer Listeners)"
+      },
+      "whatToExpect": "An informal, warm chat over tea with a trained student peer supporter or independent SU advisor—no clinical intake forms, just someone listening.",
+      "keywords": ["lonely", "loneliness", "friends", "isolated", "peer", "peers", "union", "homesick", "adjusting", "alone", "chat", "talk", "appeal", "pantry", "community"],
+      "immediateTools": ["peer-chat", "breathing", "money-help", "extension-checklist", "emergency"],
+      "policies": [
+        {
+          "id": "peer-charter",
+          "title": "Peer Support Confidentiality & Boundaries Charter",
+          "summary": "Trained student listeners keep chats private and never act as clinical therapists or grade judges.",
+          "fullText": "Student Union Peer Listeners complete 20 hours of active-listening and safe-signposting training. Conversations remain private within the Peer Support service (except in immediate risk of harm) and are completely separate from university administration. Listeners never diagnose or give academic rulings."
+        },
+        {
+          "id": "su-independent-advocacy",
+          "title": "Independent SU Advocacy & Community Pantry",
+          "summary": "Free representation at academic appeal panels and no-questions-asked weekly pantry essentials.",
+          "fullText": "The Student Union Advice Centre operates independently of university management. Any student facing an academic appeal, disciplinary meeting, or landlord dispute may bring an SU Advisor as a companion. The Union Community Pantry also provides free groceries and toiletries twice weekly with no means test."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Is Peer Support run by professors or university management?",
+          "a": "No. It is run independently by the Student Union with trained student peer listeners and independent advisors."
+        }
+      ],
+      "advisors": [
+        {
+          "id": "adv-ananya",
+          "name": "Ananya Rao (Placeholder)",
+          "role": "Lead Peer Support Coordinator",
+          "bio": "3rd-year peer mentor and SU advisor who supports students feeling lonely, homesick, or overwhelmed.",
+          "languages": ["English", "Kannada", "Hindi"]
+        }
+      ],
+      "slots": {
+        "today": ["Today, 4:00 PM (25 min)", "Today, 5:30 PM (25 min)"],
+        "within48h": ["Tomorrow, 12:30 PM", "Tomorrow, 4:30 PM", "Day after, 2:00 PM"],
+        "cancelledEarlierSlot": "Today, 6:30 PM (newly opened cancellation slot)"
+      }
+    },
+    {
+      "id": "registry-admin",
+      "name": "Registry & Admin",
+      "shortDescription": "Transcripts, enrolment letters, exam timetables, course registration fixes, and official appeal filings.",
+      "whatWeHelpWith": [
+        "Exam timetable clashes, venue queries, and ID replacement",
+        "Official transcripts, council/bank status letters, and grade queries",
+        "Formal Mitigating Circumstances portal submissions and status tracking",
+        "Changing personal details, degree pathways, or withdrawal paperwork"
+      ],
+      "waitTime": "Typical wait: 2–5 days",
+      "openingHours": "Mon–Fri, 9:00 AM – 5:00 PM",
+      "contacts": {
+        "email": "registry@oakridge-placeholder.edu",
+        "phone": "+91 000-101-1112 (Placeholder)",
+        "location": "Admin Building, Counter 1–4",
+        "walkInHours": "Mon–Fri, 9:30 AM – 3:30 PM"
+      },
+      "whatToExpect": "A clear administrative check of your student record, official form status, or exam timetable with written confirmation emailed right after.",
+      "keywords": ["registry", "admin", "transcript", "enrolment", "enrollment", "timetable", "exam", "form", "appeal", "id card", "certificate", "registration", "withdraw", "records"],
+      "immediateTools": ["extension-checklist", "money-help", "breathing", "peer-chat", "emergency"],
+      "policies": [
+        {
+          "id": "academic-appeals-registry",
+          "title": "Academic Appeals & Mitigating Circumstances Filing",
+          "summary": "Official appeals must be filed within 10 working days of results release; Registry confirms receipt within 48 hours.",
+          "fullText": "Under Registry Regulations, formal appeals against assessment board decisions must be submitted via the Registry Portal within 10 working days of grade publication. Students citing procedural error or previously undisclosed Mitigating Circumstances receive written acknowledgement within 48 hours and a decision within 15 working days."
+        },
+        {
+          "id": "exam-clash-policy",
+          "title": "Exam Timetable Clashes & Rapid Documents",
+          "summary": "Same-time exam clashes are rescheduled automatically with 48h notice; enrolment letters issue in 24h.",
+          "fullText": "Registry automatically resolves overlapping exam sittings reported at least 5 working days before exams begin. Standard enrolment verification letters for housing, fee sponsors, or transport passes are generated digitally within 24 hours."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How long after grades are released can I submit an academic appeal?",
+          "a": "Formal appeals must be submitted within 10 working days of grade publication through the Registry Portal."
+        }
+      ],
+      "advisors": [
+        {
+          "id": "adv-thomas",
+          "name": "Thomas Mathew (Placeholder)",
+          "role": "Student Records & Exams Officer",
+          "bio": "Helps resolve exam timetable clashes, registration glitches, and formal appeal filings.",
+          "languages": ["English", "Malayalam"]
+        }
+      ],
+      "slots": {
+        "today": ["Today, 2:15 PM (15 min)", "Today, 3:45 PM (15 min)"],
+        "within48h": ["Tomorrow, 10:00 AM", "Tomorrow, 1:00 PM", "Day after, 11:15 AM"],
+        "cancelledEarlierSlot": "Tomorrow, 9:00 AM (newly opened cancellation slot)"
+      }
+    }
+  ]
+}
