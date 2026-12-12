@@ -21,7 +21,7 @@
       },
       "whatToExpect": "A calm 25-minute conversation to map out upcoming deadlines, review extension or deferral options, and agree on one realistic next step—no judgement.",
       "keywords": ["exam", "exams", "stress", "study", "focus", "extension", "deadline", "deferral", "course", "grades", "academic", "mitigating", "fail"],
-      "immediateTools": ["extension-checklist", "breathing", "money-help", "peer-chat", "emergency"],
+      "immediateTools": ["extension-checklist", "breathing", "money-help", "emergency"],
       "policies": [
         {
           "id": "ext-mitigating",
@@ -81,7 +81,7 @@
       },
       "whatToExpect": "A confidential 20-minute review of your fee schedule and living expenses. You will not be judged or turned away for late payments—we pause late-fee penalties while reviewing your plan.",
       "keywords": ["money", "fee", "fees", "tuition", "instalment", "installment", "rent", "broke", "hardship", "bursary", "loan", "scholarship", "finance", "financial", "afford", "pay"],
-      "immediateTools": ["money-help", "breathing", "extension-checklist", "peer-chat", "emergency"],
+      "immediateTools": ["money-help", "breathing", "extension-checklist", "emergency"],
       "policies": [
         {
           "id": "fee-instalment-hardship",
@@ -141,7 +141,7 @@
       },
       "whatToExpect": "A warm, private 25-minute first conversation where you set the pace. You will not be forced to share everything at once, and your academic department is never notified without your written consent.",
       "keywords": ["stress", "stressed", "anxiety", "anxious", "overwhelmed", "sleep", "insomnia", "lonely", "loneliness", "sad", "depressed", "panic", "cry", "burnout", "mental", "wellbeing", "counselling", "counseling", "homesick", "coping"],
-      "immediateTools": ["breathing", "peer-chat", "extension-checklist", "money-help", "emergency"],
+      "immediateTools": ["breathing", "extension-checklist", "money-help", "emergency"],
       "policies": [
         {
           "id": "counselling-confidentiality",
@@ -201,7 +201,7 @@
       },
       "whatToExpect": "A practical 20-minute meeting to review your housing contract, log urgent maintenance, or arrange confidential mediation or a room transfer.",
       "keywords": ["room", "accommodation", "housing", "hall", "halls", "dorm", "roommate", "flatmate", "landlord", "noise", "rent", "lease", "deposit", "eviction", "move"],
-      "immediateTools": ["breathing", "money-help", "peer-chat", "emergency", "extension-checklist"],
+      "immediateTools": ["breathing", "money-help", "emergency", "extension-checklist"],
       "policies": [
         {
           "id": "room-transfer-welfare",
@@ -257,7 +257,7 @@
       },
       "whatToExpect": "A respectful clinical check-in with a campus nurse or GP. Medical records remain confidential and separate from university academic records.",
       "keywords": ["health", "sick", "ill", "illness", "doctor", "gp", "nurse", "pain", "fever", "headache", "tired", "fatigue", "sleep", "medical", "prescription", "clinic"],
-      "immediateTools": ["breathing", "extension-checklist", "emergency", "peer-chat", "money-help"],
+      "immediateTools": ["breathing", "extension-checklist", "emergency", "money-help"],
       "policies": [
         {
           "id": "medical-evidence-exams",
@@ -313,7 +313,7 @@
       },
       "whatToExpect": "A collaborative 30-minute conversation focused on practical barriers in lectures or exams—not a test you have to pass. Bring any documents you have, or start without them.",
       "keywords": ["disability", "adhd", "dyslexia", "autism", "focus", "concentration", "extra time", "adjustment", "adjustments", "accommodations", "chronic", "neurodivergent", "learning", "quiet room"],
-      "immediateTools": ["extension-checklist", "breathing", "peer-chat", "money-help", "emergency"],
+      "immediateTools": ["extension-checklist", "breathing", "money-help", "emergency"],
       "policies": [
         {
           "id": "reasonable-adjustments",
@@ -369,7 +369,7 @@
       },
       "whatToExpect": "Clear, jargon-free guidance on visa rules and university letters, without scary guesswork. Please bring your passport/visa dates if handy.",
       "keywords": ["visa", "international", "passport", "immigration", "permit", "homesick", "adjusting", "culture", "abroad", "travel", "work hours", "sponsorship"],
-      "immediateTools": ["breathing", "peer-chat", "money-help", "extension-checklist", "emergency"],
+      "immediateTools": ["breathing", "money-help", "extension-checklist", "emergency"],
       "policies": [
         {
           "id": "visa-intermission-impact",
@@ -425,7 +425,7 @@
       },
       "whatToExpect": "A relaxed 20-minute chat focused on where you are right now—you do not need a polished CV or a 5-year plan before coming in.",
       "keywords": ["career", "careers", "job", "jobs", "internship", "cv", "resume", "interview", "future", "placement", "part-time", "work"],
-      "immediateTools": ["breathing", "money-help", "peer-chat", "extension-checklist", "emergency"],
+      "immediateTools": ["breathing", "money-help", "extension-checklist", "emergency"],
       "policies": [
         {
           "id": "campus-job-priority",
@@ -481,7 +481,7 @@
       },
       "whatToExpect": "A practical 20-minute coaching session where you bring one sticky assignment or exam topic and leave with a realistic 7-day study plan.",
       "keywords": ["study", "library", "focus", "concentrate", "concentration", "revision", "essay", "writing", "procrastination", "books", "laptop", "quiet", "exam"],
-      "immediateTools": ["breathing", "extension-checklist", "peer-chat", "money-help", "emergency"],
+      "immediateTools": ["breathing", "extension-checklist", "money-help", "emergency"],
       "policies": [
         {
           "id": "fine-amnesty-laptop",
@@ -537,7 +537,7 @@
       },
       "whatToExpect": "Fast, no-jargon troubleshooting—either remote screen-share or at the Tech Bar—plus a timestamped ticket if an outage delayed your submission.",
       "keywords": ["it", "wifi", "login", "password", "portal", "upload", "submit", "laptop", "email", "mfa", "tech", "computer", "error", "broken"],
-      "immediateTools": ["extension-checklist", "breathing", "peer-chat", "money-help", "emergency"],
+      "immediateTools": ["extension-checklist", "breathing", "money-help", "emergency"],
       "policies": [
         {
           "id": "tech-disruption-ticket",
@@ -593,7 +593,7 @@
       },
       "whatToExpect": "An informal, warm chat over tea with a trained student peer supporter or independent SU advisor—no clinical intake forms, just someone listening.",
       "keywords": ["lonely", "loneliness", "friends", "isolated", "peer", "peers", "union", "homesick", "adjusting", "alone", "chat", "talk", "appeal", "pantry", "community"],
-      "immediateTools": ["peer-chat", "breathing", "money-help", "extension-checklist", "emergency"],
+      "immediateTools": ["breathing", "money-help", "extension-checklist", "emergency"],
       "policies": [
         {
           "id": "peer-charter",
@@ -649,7 +649,7 @@
       },
       "whatToExpect": "A clear administrative check of your student record, official form status, or exam timetable with written confirmation emailed right after.",
       "keywords": ["registry", "admin", "transcript", "enrolment", "enrollment", "timetable", "exam", "form", "appeal", "id card", "certificate", "registration", "withdraw", "records"],
-      "immediateTools": ["extension-checklist", "money-help", "breathing", "peer-chat", "emergency"],
+      "immediateTools": ["extension-checklist", "money-help", "breathing", "emergency"],
       "policies": [
         {
           "id": "academic-appeals-registry",

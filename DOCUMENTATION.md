@@ -80,8 +80,7 @@ Before any matching, Q&A, summary, or check-in logic executes (`runCrisisCheck` 
   1. **5-Minute Calm Breathing Audio** (simulated 5:00 player with inhale/hold/exhale guidance and progress bar).
   2. **Extension Request Checklist** (interactive checkable steps).
   3. **Money-Help Options** (selectable instalment plan, emergency hardship grant, and 48h bridge loan options).
-  4. **Anonymous Peer Chat** (prototype peer-listener chat with safety check on sent messages).
-  5. **Emergency Contacts** (Tele-MANAS `14416`, `112`, Campus 24x7 line).
+  4. **Emergency Contacts** (Tele-MANAS `14416`, `112`, Campus 24x7 line).
 - **Post-Activity Check-In**: Hidden until the student completes or accepts an immediate help activity. Then asks **"How are you feeling now?"** (*Better* / *Same* / *Heavier* — nudging toward earlier booking if *Heavier*) and **"How soon do you want to talk to someone?"** (*Now* / *In 1-2 days* / *Just looking*).
 
 ### 3.7 Booking & "Tell Your Story Once" (`src/components/BookingView.jsx` + `POST /api/summary`)

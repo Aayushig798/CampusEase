@@ -3,7 +3,6 @@ import {
   ArrowLeft,
   CalendarPlus,
   CheckSquare,
-  MessageCircle,
   Pause,
   Phone,
   Play,
@@ -12,7 +11,6 @@ import {
   Wallet,
   Wind
 } from 'lucide-react';
-import { MAX_INPUT_CHARS, postCheckin } from '../api.js';
 
 const TOTAL_BREATHING_SECONDS = 300; // 5-minute simulated breathing audio
 
@@ -36,16 +34,14 @@ export default function ImmediateHelpView({
   talkTiming,
   setTalkTiming,
   onBack,
-  onGoToBooking,
-  onCrisisDetected
+  onGoToBooking
 }) {
-  const orderedTools = dept?.immediateTools || [
+  const orderedTools = (dept?.immediateTools || [
     'breathing',
     'extension-checklist',
     'money-help',
-    'peer-chat',
     'emergency'
-  ];
+  ]).filter((id) => id !== 'peer-chat');
 
   const [activeTool, setActiveTool] = useState(orderedTools[0] || 'breathing');
   const [isPlaying, setIsPlaying] = useState(false);
@@ -54,13 +50,6 @@ export default function ImmediateHelpView({
   const [completedTools, setCompletedTools] = useState({});
   const [selectedMoneyOption, setSelectedMoneyOption] = useState('');
   const [checkedSteps, setCheckedSteps] = useState([]);
-  const [peerInput, setPeerInput] = useState('');
-  const [peerMessages, setPeerMessages] = useState([
-    {
-      sender: 'peer',
-      text: "Hi, I'm Sam (trained student peer listener, prototype). No pressure to fix anything right now—what's feeling loudest today?"
-    }
-  ]);
 
   function markToolCompleted(toolId) {
     setCompletedTools((prev) => ({ ...prev, [toolId]: true }));
@@ -121,42 +110,10 @@ export default function ImmediateHelpView({
     });
   }
 
-  async function handlePeerSend(e) {
-    e.preventDefault();
-    const clean = peerInput.trim();
-    if (!clean) return;
-    // Run safety check on peer chat input via checkin endpoint so crisis language triggers Safety screen
-    try {
-      const check = await postCheckin({
-        mood: postAudioMood || 'Same',
-        departmentName: dept?.name,
-        note: clean
-      });
-      if (check.crisis) {
-        onCrisisDetected();
-        return;
-      }
-    } catch {
-      // Keep prototype chat smooth if offline
-    }
-
-    setPeerMessages((prev) => [
-      ...prev,
-      { sender: 'student', text: clean },
-      {
-        sender: 'peer',
-        text: 'Thank you for sharing that here. Carrying all of that at once is a lot—would you like to look at a 24–48h advisor slot or keep using the checklists?'
-      }
-    ]);
-    setPeerInput('');
-    markToolCompleted('peer-chat');
-  }
-
   const toolMeta = {
     breathing: { label: '5-min Calm Audio', icon: Wind },
     'extension-checklist': { label: 'Extension Checklist', icon: CheckSquare },
     'money-help': { label: 'Money-Help Options', icon: Wallet },
-    'peer-chat': { label: 'Anonymous Peer Chat', icon: MessageCircle },
     emergency: { label: 'Emergency Contacts', icon: Phone }
   };
 
@@ -333,47 +290,6 @@ export default function ImmediateHelpView({
               );
             })}
           </div>
-        </div>
-      )}
-
-      {activeTool === 'peer-chat' && (
-        <div className="card stack-md" role="tabpanel" aria-label="Anonymous peer chat">
-          <h2 className="section-title">Anonymous Peer Chat (Prototype)</h2>
-          <p className="muted" style={{ margin: 0, fontSize: '0.9rem' }}>
-            Simulated Student Union peer-listener space. Nothing typed here is saved after this session.
-          </p>
-          <div className="stack-sm" style={{ maxHeight: '220px', overflowY: 'auto' }}>
-            {peerMessages.map((msg, i) => (
-              <div
-                key={i}
-                className={msg.sender === 'peer' ? 'card-soft' : 'card'}
-                style={{ padding: '12px 14px' }}
-              >
-                <strong style={{ fontSize: '0.85rem' }}>
-                  {msg.sender === 'peer' ? 'Peer Listener' : 'You'}
-                </strong>
-                <p style={{ margin: '4px 0 0' }}>{msg.text}</p>
-              </div>
-            ))}
-          </div>
-          <form className="row-wrap" onSubmit={handlePeerSend}>
-            <label htmlFor="peer-chat-input" className="sr-only">
-              Message peer listener
-            </label>
-            <input
-              id="peer-chat-input"
-              type="text"
-              className="text-input"
-              style={{ flex: 1 }}
-              maxLength={MAX_INPUT_CHARS}
-              value={peerInput}
-              onChange={(e) => setPeerInput(e.target.value)}
-              placeholder="Write a short message (not saved)..."
-            />
-            <button type="submit" className="btn btn-primary" disabled={!peerInput.trim()}>
-              Send
-            </button>
-          </form>
         </div>
       )}
 
