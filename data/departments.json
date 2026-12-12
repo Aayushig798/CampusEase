@@ -1,5 +1,5 @@
 {
-  "university": "Oakridge Mid-Sized University (Placeholder)",
+  "university": "Oakridge University",
   "departments": [
     {
       "id": "academic-advising",
@@ -14,8 +14,8 @@
       "waitTime": "Typical wait: 2–3 weeks (24–48h triage slots held for urgent exam/deadline cases)",
       "openingHours": "Mon–Fri, 9:00 AM – 5:30 PM",
       "contacts": {
-        "email": "advising@oakridge-placeholder.edu",
-        "phone": "+91 000-101-1101 (Placeholder)",
+        "email": "advising@oakridge.edu",
+        "phone": "+91 000-101-1101",
         "location": "Founders Hall, Room 104",
         "walkInHours": "Tue & Thu, 1:00 PM – 3:00 PM"
       },
@@ -49,8 +49,8 @@
       "advisors": [
         {
           "id": "adv-meera",
-          "name": "Dr. Meera Krishnan (Placeholder)",
-          "role": "Senior Academic Advisor — 2nd Year Support",
+          "name": "Dr. Meera Krishnan",
+          "role": "Senior Academic Advisor",
           "bio": "Helps undergraduates untangle exam pressure, module choices, and Mitigating Circumstances paperwork.",
           "languages": ["English", "Hindi", "Tamil"]
         }
@@ -74,8 +74,8 @@
       "waitTime": "Typical wait: 1–2 weeks (48-hour priority review for urgent fee holds)",
       "openingHours": "Mon–Fri, 9:30 AM – 5:00 PM",
       "contacts": {
-        "email": "finaid@oakridge-placeholder.edu",
-        "phone": "+91 000-101-1102 (Placeholder)",
+        "email": "finaid@oakridge.edu",
+        "phone": "+91 000-101-1102",
         "location": "Student Hub, Ground Floor, Desk 3",
         "walkInHours": "Mon, Wed & Fri, 10:00 AM – 12:30 PM"
       },
@@ -86,8 +86,8 @@
         {
           "id": "fee-instalment-hardship",
           "title": "Fee Instalment & Hardship",
-          "summary": "Split semester tuition into 3 or 4 interest-free instalments and access emergency hardship grants up to ₹25,000 (placeholder).",
-          "fullText": "Under the Fee Instalment & Hardship Policy, any enrolled student experiencing financial strain may request to split semester tuition into 3 or 4 equal monthly instalments with zero administrative surcharge. Applying automatically places a 14-day hold on late-payment penalties and portal blocks. In addition, the Emergency Hardship Fund awards non-repayable grants of ₹5,000 to ₹25,000 (placeholder) for essential living costs, medical bills, or urgent travel, reviewed within 5 working days (48 hours for acute emergencies)."
+          "summary": "Split semester tuition into 3 or 4 interest-free instalments and access emergency hardship grants up to ₹25,000.",
+          "fullText": "Under the Fee Instalment & Hardship Policy, any enrolled student experiencing financial strain may request to split semester tuition into 3 or 4 equal monthly instalments with zero administrative surcharge. Applying automatically places a 14-day hold on late-payment penalties and portal blocks. In addition, the Emergency Hardship Fund awards non-repayable grants of ₹5,000 to ₹25,000 for essential living costs, medical bills, or urgent travel, reviewed within 5 working days (48 hours for acute emergencies)."
         },
         {
           "id": "fee-confidentiality-holds",
@@ -109,7 +109,7 @@
       "advisors": [
         {
           "id": "adv-arjun",
-          "name": "Arjun Deshmukh (Placeholder)",
+          "name": "Arjun Deshmukh",
           "role": "Student Funding & Hardship Officer",
           "bio": "Specialises in flexible fee instalment plans, emergency grants, and keeping exam access open during financial stress.",
           "languages": ["English", "Hindi", "Marathi"]
@@ -134,8 +134,8 @@
       "waitTime": "Typical wait: 3 weeks for ongoing therapy (same-day / 48h triage & 0-wait tools available)",
       "openingHours": "Mon–Fri, 8:30 AM – 6:30 PM",
       "contacts": {
-        "email": "wellbeing@oakridge-placeholder.edu",
-        "phone": "+91 000-101-1103 (Placeholder)",
+        "email": "wellbeing@oakridge.edu",
+        "phone": "+91 000-101-1103",
         "location": "Willow Cottage, North Quad",
         "walkInHours": "Mon–Fri, 12:00 PM – 2:00 PM (Triage Drop-In)"
       },
@@ -169,7 +169,7 @@
       "advisors": [
         {
           "id": "adv-sana",
-          "name": "Sana Patel, MSc (Placeholder)",
+          "name": "Sana Patel, MSc",
           "role": "Wellbeing Triage Counsellor",
           "bio": "Supports students navigating exam anxiety, sleep disruption, and overwhelming multi-pressure weeks.",
           "languages": ["English", "Hindi", "Gujarati"]
@@ -194,8 +194,8 @@
       "waitTime": "Typical wait: 3–5 days (same-day response for safety or maintenance emergencies)",
       "openingHours": "Mon–Fri, 9:00 AM – 5:00 PM (24/7 Hall Warden on duty)",
       "contacts": {
-        "email": "housing@oakridge-placeholder.edu",
-        "phone": "+91 000-101-1104 (Placeholder)",
+        "email": "housing@oakridge.edu",
+        "phone": "+91 000-101-1104",
         "location": "Residence Office, Maple Court",
         "walkInHours": "Mon–Thu, 11:00 AM – 3:00 PM"
       },
@@ -225,7 +225,7 @@
       "advisors": [
         {
           "id": "adv-daniel",
-          "name": "Daniel Okafor (Placeholder)",
+          "name": "Daniel Okafor",
           "role": "Residential Welfare Coordinator",
           "bio": "Helps students resolve hall conflicts, arrange quiet-room moves, and review off-campus leases.",
           "languages": ["English"]
@@ -250,8 +250,8 @@
       "waitTime": "Typical wait: 2–4 days (same-day urgent nurse slots released at 8:30 AM)",
       "openingHours": "Mon–Fri, 8:30 AM – 6:00 PM; Sat, 9:30 AM – 1:00 PM",
       "contacts": {
-        "email": "healthcentre@oakridge-placeholder.edu",
-        "phone": "+91 000-101-1105 (Placeholder)",
+        "email": "healthcentre@oakridge.edu",
+        "phone": "+91 000-101-1105",
         "location": "Campus Health Clinic, Elm Avenue",
         "walkInHours": "Mon–Fri, 8:30 AM – 10:30 AM (Urgent Nurse Triage)"
       },
@@ -281,7 +281,7 @@
       "advisors": [
         {
           "id": "adv-priya",
-          "name": "Nurse Priya Nair (Placeholder)",
+          "name": "Nurse Priya Nair",
           "role": "Lead Triage Nurse",
           "bio": "Conducts rapid health checks, sleep/fatigue assessments, and issues confidential medical notes when needed.",
           "languages": ["English", "Malayalam", "Hindi"]
@@ -306,8 +306,8 @@
       "waitTime": "Typical wait: 1–2 weeks (provisional exam adjustments available faster)",
       "openingHours": "Mon–Fri, 9:00 AM – 5:00 PM",
       "contacts": {
-        "email": "inclusion@oakridge-placeholder.edu",
-        "phone": "+91 000-101-1106 (Placeholder)",
+        "email": "inclusion@oakridge.edu",
+        "phone": "+91 000-101-1106",
         "location": "Student Hub, Floor 2, Suite 210",
         "walkInHours": "Tue & Thu, 11:00 AM – 1:00 PM"
       },
@@ -337,7 +337,7 @@
       "advisors": [
         {
           "id": "adv-samira",
-          "name": "Samira Khan (Placeholder)",
+          "name": "Samira Khan",
           "role": "Inclusion & Adjustments Specialist",
           "bio": "Sets up Individual Support Plans, exam quiet-room access, and focus/study tools.",
           "languages": ["English", "Urdu", "Hindi"]
@@ -362,8 +362,8 @@
       "waitTime": "Typical wait: 3–5 days (same-day advice for urgent visa deadlines)",
       "openingHours": "Mon–Fri, 9:00 AM – 5:00 PM",
       "contacts": {
-        "email": "global@oakridge-placeholder.edu",
-        "phone": "+91 000-101-1107 (Placeholder)",
+        "email": "global@oakridge.edu",
+        "phone": "+91 000-101-1107",
         "location": "Global Commons, Room 12",
         "walkInHours": "Mon & Wed, 1:30 PM – 4:00 PM"
       },
@@ -393,7 +393,7 @@
       "advisors": [
         {
           "id": "adv-wei",
-          "name": "Wei Lin (Placeholder)",
+          "name": "Wei Lin",
           "role": "Senior International Advisor",
           "bio": "Advises on student visas, authorised travel, and settling into campus life far from home.",
           "languages": ["English", "Mandarin"]
@@ -410,7 +410,7 @@
       "name": "Careers",
       "shortDescription": "Internships, CV reviews, part-time campus jobs, career uncertainty, and graduate applications.",
       "whatWeHelpWith": [
-        "Feeling overwhelmed or unsure about career direction in 2nd year",
+        "Feeling overwhelmed or unsure about career direction",
         "Finding paid part-time campus jobs that fit around lectures",
         "CV, cover letter, and internship interview prep",
         "Handling rejection fatigue and confidence after setbacks"
@@ -418,8 +418,8 @@
       "waitTime": "Typical wait: 4–7 days",
       "openingHours": "Mon–Fri, 9:30 AM – 5:00 PM",
       "contacts": {
-        "email": "careers@oakridge-placeholder.edu",
-        "phone": "+91 000-101-1108 (Placeholder)",
+        "email": "careers@oakridge.edu",
+        "phone": "+91 000-101-1108",
         "location": "Enterprise Wing, Room 202",
         "walkInHours": "Tue & Thu, 2:00 PM – 4:00 PM (15-min CV checks)"
       },
@@ -436,8 +436,8 @@
         {
           "id": "internship-bursary",
           "title": "Unpaid Placement & Travel Stipend",
-          "summary": "Micro-grants up to ₹10,000 (placeholder) to cover travel or interview costs for low-income students.",
-          "fullText": "Undergraduate students offered unpaid or low-paid summer internships, or travelling to out-of-city assessment centres, may claim up to ₹10,000 (placeholder) from the Career Access Fund upon submitting offer confirmation."
+          "summary": "Micro-grants up to ₹10,000 to cover travel or interview costs for low-income students.",
+          "fullText": "Undergraduate students offered unpaid or low-paid summer internships, or travelling to out-of-city assessment centres, may claim up to ₹10,000 from the Career Access Fund upon submitting offer confirmation."
         }
       ],
       "faqs": [
@@ -449,8 +449,8 @@
       "advisors": [
         {
           "id": "adv-rohan",
-          "name": "Rohan Verma (Placeholder)",
-          "role": "2nd-Year Career Coach",
+          "name": "Rohan Verma",
+          "role": "Career Coach",
           "bio": "Helps students explore options without pressure and connect with flexible paid campus work.",
           "languages": ["English", "Hindi"]
         }
@@ -474,8 +474,8 @@
       "waitTime": "Typical wait: 1–3 days",
       "openingHours": "Mon–Sun, 8:00 AM – 10:00 PM (Study Skills desk: Mon–Fri 10 AM – 5 PM)",
       "contacts": {
-        "email": "studyskills@oakridge-placeholder.edu",
-        "phone": "+91 000-101-1109 (Placeholder)",
+        "email": "studyskills@oakridge.edu",
+        "phone": "+91 000-101-1109",
         "location": "Central Library, Floor 1, Learning Commons",
         "walkInHours": "Mon–Fri, 1:00 PM – 4:00 PM"
       },
@@ -505,7 +505,7 @@
       "advisors": [
         {
           "id": "adv-claire",
-          "name": "Claire Bennett (Placeholder)",
+          "name": "Claire Bennett",
           "role": "Academic Skills Tutor",
           "bio": "Specialises in low-stress exam revision plans and rebuilding focus when everything feels urgent.",
           "languages": ["English"]
@@ -530,8 +530,8 @@
       "waitTime": "Typical wait: Same day (under 2 hours for live exam-upload issues)",
       "openingHours": "Mon–Fri, 8:00 AM – 7:00 PM; Sat, 10:00 AM – 2:00 PM",
       "contacts": {
-        "email": "ithelp@oakridge-placeholder.edu",
-        "phone": "+91 000-101-1110 (Placeholder)",
+        "email": "ithelp@oakridge.edu",
+        "phone": "+91 000-101-1110",
         "location": "Central Library, Ground Floor Tech Bar",
         "walkInHours": "Mon–Fri, 9:00 AM – 5:30 PM"
       },
@@ -561,7 +561,7 @@
       "advisors": [
         {
           "id": "adv-kabir",
-          "name": "Kabir Mehta (Placeholder)",
+          "name": "Kabir Mehta",
           "role": "Lead Student Tech Advisor",
           "bio": "Fixes urgent portal locks, MFA issues, and exam upload timestamps quickly.",
           "languages": ["English", "Hindi"]
@@ -579,15 +579,15 @@
       "shortDescription": "Trained student peer listeners, loneliness & settling-in support, society connections, and independent advocacy.",
       "whatWeHelpWith": [
         "Feeling lonely, isolated, or out of place on campus",
-        "Talking to a trained fellow student who understands 2nd-year pressure",
+        "Talking to a trained fellow student who understands university pressure",
         "Independent academic appeal accompaniment (someone in your corner)",
         "Low-pressure social meetups, study buddies, and food pantry access"
       ],
       "waitTime": "Typical wait: Same day – 2 days (evening peer drop-in available)",
       "openingHours": "Mon–Fri, 10:00 AM – 8:00 PM",
       "contacts": {
-        "email": "peersupport@oakridge-su-placeholder.edu",
-        "phone": "+91 000-101-1111 (Placeholder)",
+        "email": "peersupport@oakridge-su.edu",
+        "phone": "+91 000-101-1111",
         "location": "Student Union Building, Lounge 2B",
         "walkInHours": "Mon–Thu, 4:00 PM – 7:30 PM (Peer Listeners)"
       },
@@ -617,9 +617,9 @@
       "advisors": [
         {
           "id": "adv-ananya",
-          "name": "Ananya Rao (Placeholder)",
+          "name": "Ananya Rao",
           "role": "Lead Peer Support Coordinator",
-          "bio": "3rd-year peer mentor and SU advisor who supports students feeling lonely, homesick, or overwhelmed.",
+          "bio": "Trained peer mentor and SU advisor who supports students feeling lonely, homesick, or overwhelmed.",
           "languages": ["English", "Kannada", "Hindi"]
         }
       ],
@@ -642,8 +642,8 @@
       "waitTime": "Typical wait: 2–5 days",
       "openingHours": "Mon–Fri, 9:00 AM – 5:00 PM",
       "contacts": {
-        "email": "registry@oakridge-placeholder.edu",
-        "phone": "+91 000-101-1112 (Placeholder)",
+        "email": "registry@oakridge.edu",
+        "phone": "+91 000-101-1112",
         "location": "Admin Building, Counter 1–4",
         "walkInHours": "Mon–Fri, 9:30 AM – 3:30 PM"
       },
@@ -673,7 +673,7 @@
       "advisors": [
         {
           "id": "adv-thomas",
-          "name": "Thomas Mathew (Placeholder)",
+          "name": "Thomas Mathew",
           "role": "Student Records & Exams Officer",
           "bio": "Helps resolve exam timetable clashes, registration glitches, and formal appeal filings.",
           "languages": ["English", "Malayalam"]

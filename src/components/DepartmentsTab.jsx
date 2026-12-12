@@ -178,7 +178,7 @@ export default function DepartmentsTab({
   const previewDept = sorted.find((d) => d.id === previewId) || sorted[0] || null;
 
   return (
-    <section className="stack-lg" aria-labelledby="depts-heading">
+    <section className="stack-lg depts-directory-layout" aria-labelledby="depts-heading">
       <div className="card stack-md">
         <div className="row-wrap" style={{ justifyContent: 'space-between' }}>
           <div>
@@ -270,7 +270,7 @@ export default function DepartmentsTab({
           </div>
 
           {previewDept && (
-            <aside className="panel-dark stack-md" style={{ position: 'sticky', top: '20px' }} aria-label="Department quick preview">
+            <aside className="panel-dark stack-md" aria-label="Department quick preview">
               <div className="stack-sm">
                 <span className="badge badge-gold" style={{ alignSelf: 'flex-start' }}>
                   Quick Overview

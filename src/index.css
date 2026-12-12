@@ -290,15 +290,18 @@ select {
   .viewport-backdrop {
     padding: 0;
     background: var(--canvas-bg);
+    height: 100vh;
+    overflow: hidden;
   }
 
   .app-shell {
     flex-direction: row;
     width: 100%;
-    min-height: 100vh;
+    height: 100vh;
     border-radius: 0;
     box-shadow: none;
     background: var(--canvas-bg);
+    overflow: hidden;
   }
 
   .desktop-sidebar {
@@ -310,9 +313,8 @@ select {
     background: var(--sidebar-bg);
     color: var(--sidebar-text);
     padding: 28px 0 22px 0;
-    position: sticky;
-    top: 0;
     height: 100vh;
+    overflow-y: auto;
   }
 
   .sidebar-brand-block {
@@ -451,6 +453,9 @@ select {
 
   .main-column {
     padding-bottom: 0;
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
   }
 
   .main-content {
@@ -514,6 +519,30 @@ select {
 @media (min-width: 960px) {
   .split-grid {
     grid-template-columns: 1.45fr 1fr;
+  }
+
+  .depts-directory-layout {
+    height: calc(100vh - 52px);
+    overflow: hidden;
+  }
+
+  .depts-directory-layout .split-grid {
+    flex: 1;
+    min-height: 0;
+    align-items: stretch;
+  }
+
+  .depts-directory-layout .ticket-list {
+    overflow-y: auto;
+    min-height: 0;
+    padding-right: 8px;
+    padding-bottom: 12px;
+  }
+
+  .depts-directory-layout .panel-dark {
+    align-self: start;
+    max-height: 100%;
+    overflow-y: auto;
   }
 }
 

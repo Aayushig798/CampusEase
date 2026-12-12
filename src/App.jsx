@@ -34,6 +34,8 @@ export default function App() {
   const [activeTab, setActiveTab] = useState('home');
   const [journeyView, setJourneyView] = useState('tab');
   const [selectedDeptId, setSelectedDeptId] = useState(null);
+  const [bookingDeptId, setBookingDeptId] = useState(null);
+  const [navHistory, setNavHistory] = useState([]);
   const [highlightedDeptIds, setHighlightedDeptIds] = useState([]);
 
   // Strictly in-memory session state (never persisted to localStorage/disk)
@@ -82,16 +84,41 @@ export default function App() {
   );
 
   const activeDept =
+    departmentsById.get(bookingDeptId) ||
     departmentsById.get(selectedDeptId) ||
     departmentsById.get(matchResult?.primary) ||
     departmentsById.get('counselling-wellbeing') ||
     departments[0] ||
     null;
 
+  function pushHistory() {
+    setNavHistory((prev) => [
+      ...prev,
+      { activeTab, journeyView, selectedDeptId, bookingDeptId }
+    ]);
+  }
+
+  function goBack() {
+    setNavHistory((prev) => {
+      if (prev.length === 0) {
+        setJourneyView('tab');
+        return prev;
+      }
+      const last = prev[prev.length - 1];
+      setActiveTab(last.activeTab);
+      setJourneyView(last.journeyView);
+      setSelectedDeptId(last.selectedDeptId);
+      setBookingDeptId(last.bookingDeptId);
+      return prev.slice(0, -1);
+    });
+  }
+
   function restartDemo() {
     setActiveTab('home');
     setJourneyView('tab');
     setSelectedDeptId(null);
+    setBookingDeptId(null);
+    setNavHistory([]);
     setHighlightedDeptIds([]);
     setSelectedCards([]);
     setFreeText('');
@@ -106,29 +133,36 @@ export default function App() {
   function switchTab(tabId) {
     setActiveTab(tabId);
     setJourneyView('tab');
+    setNavHistory([]);
+    setBookingDeptId(null);
     if (tabId !== 'departments') {
       setSelectedDeptId(null);
     }
   }
 
   function openDepartmentPage(deptId) {
+    pushHistory();
     setSelectedDeptId(deptId);
+    setBookingDeptId(null);
     setActiveTab('departments');
     setJourneyView('tab');
   }
 
   function openImmediateHelp(deptId) {
-    if (deptId) setSelectedDeptId(deptId);
+    pushHistory();
+    if (deptId) setBookingDeptId(deptId);
     setJourneyView('immediate');
   }
 
   function openBooking(deptId, timingOverride) {
-    if (deptId) setSelectedDeptId(deptId);
+    pushHistory();
+    if (deptId) setBookingDeptId(deptId);
     if (timingOverride) setTalkTiming(timingOverride);
     setJourneyView('booking');
   }
 
   function openWhileWaiting() {
+    pushHistory();
     setJourneyView('wait');
   }
 
@@ -154,7 +188,7 @@ export default function App() {
           setPostAudioMood={setPostAudioMood}
           talkTiming={talkTiming}
           setTalkTiming={setTalkTiming}
-          onBack={() => setJourneyView('tab')}
+          onBack={goBack}
           onGoToBooking={(timing) => openBooking(activeDept?.id, timing)}
           onCrisisDetected={() => setCrisisActive(true)}
         />
@@ -173,7 +207,7 @@ export default function App() {
           booking={booking}
           onConfirmBooking={(newBooking) => setBooking(newBooking)}
           onOpenWhileWaiting={openWhileWaiting}
-          onBack={() => setJourneyView('immediate')}
+          onBack={goBack}
           onCrisisDetected={() => setCrisisActive(true)}
         />
       );

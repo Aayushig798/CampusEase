@@ -31,7 +31,7 @@ export default function SafetyScreen({ onRestart }) {
         </a>
 
         <div className="card-soft stack-sm">
-          <strong>Campus 24x7 On-Call Line (Placeholder)</strong>
+          <strong>Campus 24x7 On-Call Line</strong>
           <p className="muted" style={{ margin: 0 }}>
             +91 000-000-2407 (Ext. 2407) — Campus Duty Welfare &amp; Security Team, available day and night.
           </p>

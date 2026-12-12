@@ -51,7 +51,7 @@ export default function ImmediateHelpView({
   const [isPlaying, setIsPlaying] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const [audioCompleted, setAudioCompleted] = useState(false);
-  const [toolCompleted, setToolCompleted] = useState(Boolean(postAudioMood));
+  const [completedTools, setCompletedTools] = useState({});
   const [selectedMoneyOption, setSelectedMoneyOption] = useState('');
   const [checkedSteps, setCheckedSteps] = useState([]);
   const [peerInput, setPeerInput] = useState('');
@@ -62,6 +62,10 @@ export default function ImmediateHelpView({
     }
   ]);
 
+  function markToolCompleted(toolId) {
+    setCompletedTools((prev) => ({ ...prev, [toolId]: true }));
+  }
+
   useEffect(() => {
     if (!isPlaying) return undefined;
     const id = setInterval(() => {
@@ -69,7 +73,7 @@ export default function ImmediateHelpView({
         if (prev + 1 >= TOTAL_BREATHING_SECONDS) {
           setIsPlaying(false);
           setAudioCompleted(true);
-          setToolCompleted(true);
+          markToolCompleted('breathing');
           return TOTAL_BREATHING_SECONDS;
         }
         return prev + 1;
@@ -97,20 +101,21 @@ export default function ImmediateHelpView({
   function finishBreathingNow() {
     setIsPlaying(false);
     setAudioCompleted(true);
-    setToolCompleted(true);
+    markToolCompleted('breathing');
   }
 
   function resetBreathing() {
     setIsPlaying(false);
     setElapsed(0);
     setAudioCompleted(false);
+    setCompletedTools((prev) => ({ ...prev, breathing: false }));
   }
 
   function toggleChecklist(idx) {
     setCheckedSteps((prev) => {
       const next = prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx];
       if (next.length === EXTENSION_CHECKLIST.length) {
-        setToolCompleted(true);
+        markToolCompleted('extension-checklist');
       }
       return next;
     });
@@ -144,7 +149,7 @@ export default function ImmediateHelpView({
       }
     ]);
     setPeerInput('');
-    setToolCompleted(true);
+    markToolCompleted('peer-chat');
   }
 
   const toolMeta = {
@@ -270,7 +275,7 @@ export default function ImmediateHelpView({
               type="button"
               className="btn btn-primary"
               disabled={checkedSteps.length === 0}
-              onClick={() => setToolCompleted(true)}
+              onClick={() => markToolCompleted('extension-checklist')}
             >
               Done with checklist
             </button>
@@ -280,7 +285,7 @@ export default function ImmediateHelpView({
 
       {activeTool === 'money-help' && (
         <div className="card stack-md" role="tabpanel" aria-label="Money-help options">
-          <h2 className="section-title">Money-Help Options (Placeholder)</h2>
+          <h2 className="section-title">Money-Help Options</h2>
           <p className="muted" style={{ margin: 0 }}>
             Select an option you&apos;d like to explore or accept to continue.
           </p>
@@ -294,7 +299,7 @@ export default function ImmediateHelpView({
               {
                 id: 'hardship',
                 title: '2. Emergency Hardship Grant (Non-repayable)',
-                desc: '₹5,000–₹25,000 (placeholder) for essential rent, food, or sudden bills, reviewed in 48h for urgent cases.'
+                desc: '₹5,000–₹25,000 for essential rent, food, or sudden bills, reviewed in 48h for urgent cases.'
               },
               {
                 id: 'bridge',
@@ -317,7 +322,7 @@ export default function ImmediateHelpView({
                   aria-pressed={chosen}
                   onClick={() => {
                     setSelectedMoneyOption(opt.id);
-                    setToolCompleted(true);
+                    markToolCompleted('money-help');
                   }}
                 >
                   <strong>{opt.title}</strong>
@@ -379,7 +384,7 @@ export default function ImmediateHelpView({
             <a
               href="tel:14416"
               className="btn btn-primary btn-full"
-              onClick={() => setToolCompleted(true)}
+              onClick={() => markToolCompleted('emergency')}
             >
               <Phone size={18} aria-hidden="true" />
               Tele-MANAS Mental Health Line: 14416
@@ -387,19 +392,19 @@ export default function ImmediateHelpView({
             <a
               href="tel:112"
               className="btn btn-secondary btn-full"
-              onClick={() => setToolCompleted(true)}
+              onClick={() => markToolCompleted('emergency')}
             >
               <Phone size={18} aria-hidden="true" />
               National Emergency: 112
             </a>
             <div className="card-soft">
-              <strong>Campus 24x7 On-Call Line (Placeholder):</strong> +91 000-000-2407 (Ext. 2407)
+              <strong>Campus 24x7 On-Call Line:</strong> +91 000-000-2407 (Ext. 2407)
             </div>
             <div>
               <button
                 type="button"
                 className="btn btn-soft"
-                onClick={() => setToolCompleted(true)}
+                onClick={() => markToolCompleted('emergency')}
               >
                 I&apos;ve noted these contacts — continue
               </button>
@@ -408,12 +413,14 @@ export default function ImmediateHelpView({
         </div>
       )}
 
-      {/* Post-activity check-in: shown ONLY after user completes/accepts an immediate help option */}
-      {toolCompleted && (
+      {/* Post-activity check-in: shown ONLY on the specific tool that the user completed */}
+      {completedTools[activeTool] && (
         <div className="card stack-md" aria-labelledby="feeling-now-heading" aria-live="polite">
         <div className="stack-sm">
           <h2 id="feeling-now-heading" className="section-title">
-            {audioCompleted ? 'You finished the breathing pause. How are you feeling now?' : 'How are you feeling now?'}
+            {activeTool === 'breathing' && audioCompleted
+              ? 'You finished the breathing pause. How are you feeling now?'
+              : 'How are you feeling now?'}
           </h2>
           <div className="row-wrap" role="group" aria-label="Post-audio mood">
             {['Better', 'Same', 'Heavier'].map((mood) => (
