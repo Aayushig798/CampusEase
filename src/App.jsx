@@ -348,15 +348,11 @@ export default function App() {
           </div>
         </header>
 
-        {/* Main Content + Footer */}
+        {/* Main Content */}
         <div className="main-column">
           <main className="main-content" id="main-content">
             {renderMainContent()}
           </main>
-
-          <footer className="app-footer">
-            CampusEase prototype: all data is placeholder. AI suggestions are not professional advice.
-          </footer>
         </div>
 
         {/* Mobile Bottom Tab Bar */}
