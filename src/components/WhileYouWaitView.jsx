@@ -82,7 +82,7 @@ export default function WhileYouWaitView({
       <div>
         <button type="button" className="btn btn-secondary" onClick={onBack}>
           <ArrowLeft size={18} aria-hidden="true" />
-          Back to Home
+          Back
         </button>
       </div>
 

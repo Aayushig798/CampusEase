@@ -91,6 +91,14 @@ export default function App() {
     departments[0] ||
     null;
 
+  const lastHistory = navHistory[navHistory.length - 1];
+  const deptBackLabel =
+    lastHistory?.activeTab === 'find'
+      ? 'Back to Find my department'
+      : lastHistory?.activeTab === 'ask'
+        ? 'Back to Ask'
+        : 'All 12 departments';
+
   function pushHistory() {
     setNavHistory((prev) => [
       ...prev,
@@ -220,7 +228,7 @@ export default function App() {
           booking={booking}
           setBooking={setBooking}
           urgency={matchResult?.urgency || 'medium'}
-          onBack={() => switchTab('home')}
+          onBack={goBack}
           onOpenImmediateHelp={() => openImmediateHelp(activeDept?.id)}
           onCrisisDetected={() => setCrisisActive(true)}
         />
@@ -267,10 +275,12 @@ export default function App() {
           departments={departments}
           selectedDeptId={selectedDeptId}
           highlightedIds={highlightedDeptIds}
-          onSelectDept={(deptId) => setSelectedDeptId(deptId)}
-          onClearSelectedDept={() => setSelectedDeptId(null)}
+          backLabel={deptBackLabel}
+          onSelectDept={(deptId) => openDepartmentPage(deptId)}
+          onClearSelectedDept={goBack}
           onImmediateHelp={(deptId) => openImmediateHelp(deptId)}
           onBookAdvisor={(deptId) => openBooking(deptId, talkTiming || 'In 1-2 days')}
+          onCrisisDetected={() => setCrisisActive(true)}
         />
       );
     }

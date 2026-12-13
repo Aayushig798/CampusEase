@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
+  AlertCircle,
   ArrowLeft,
+  BookOpen,
   CalendarPlus,
   ChevronDown,
   ChevronUp,
@@ -8,15 +10,66 @@ import {
   HeartHandshake,
   Mail,
   MapPin,
+  MessageSquareText,
   Phone,
-  Search
+  Search,
+  Send
 } from 'lucide-react';
+import { MAX_INPUT_CHARS, postAsk } from '../api.js';
 
-function DepartmentDetail({ dept, onBack, onImmediateHelp, onBookAdvisor }) {
+function DepartmentDetail({
+  dept,
+  backLabel,
+  onBack,
+  onImmediateHelp,
+  onBookAdvisor,
+  onCrisisDetected
+}) {
   const [openPolicyId, setOpenPolicyId] = useState(dept.policies[0]?.id || null);
+  const [showInlineAsk, setShowInlineAsk] = useState(false);
+  const [askInput, setAskInput] = useState('');
+  const [askLoading, setAskLoading] = useState(false);
+  const [askError, setAskError] = useState('');
+  const [askReplies, setAskReplies] = useState([]);
+  const askSectionRef = useRef(null);
 
   function togglePolicy(id) {
     setOpenPolicyId((prev) => (prev === id ? null : id));
+  }
+
+  function openAskBox() {
+    setShowInlineAsk(true);
+    setTimeout(() => {
+      askSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 40);
+  }
+
+  async function submitInlineAsk(textToAsk) {
+    const clean = textToAsk.trim();
+    if (!clean || askLoading) return;
+    setAskError('');
+    setAskLoading(true);
+    try {
+      const data = await postAsk({ question: clean });
+      if (data.crisis) {
+        onCrisisDetected();
+        return;
+      }
+      setAskReplies((prev) => [
+        ...prev,
+        {
+          id: `${Date.now()}-${prev.length}`,
+          question: clean,
+          answer: data.answer,
+          source: data.source
+        }
+      ]);
+      setAskInput('');
+    } catch (err) {
+      setAskError(err.message || 'Unable to check policies right now.');
+    } finally {
+      setAskLoading(false);
+    }
   }
 
   return (
@@ -24,7 +77,7 @@ function DepartmentDetail({ dept, onBack, onImmediateHelp, onBookAdvisor }) {
       <div>
         <button type="button" className="btn btn-secondary" onClick={onBack}>
           <ArrowLeft size={18} aria-hidden="true" />
-          All 12 departments
+          {backLabel || 'All 12 departments'}
         </button>
       </div>
 
@@ -51,8 +104,100 @@ function DepartmentDetail({ dept, onBack, onImmediateHelp, onBookAdvisor }) {
             <CalendarPlus size={18} aria-hidden="true" />
             Book an advisor
           </button>
+          <button type="button" className="btn btn-secondary btn-lg" onClick={openAskBox}>
+            <MessageSquareText size={18} aria-hidden="true" />
+            Ask a question
+          </button>
         </div>
       </div>
+
+      {showInlineAsk && (
+        <div ref={askSectionRef} className="card stack-md" aria-label={`Ask about ${dept.name}`}>
+          <div className="row-wrap" style={{ justifyContent: 'space-between' }}>
+            <h2 className="section-title">Ask about {dept.name} policies</h2>
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={() => setShowInlineAsk(false)}
+            >
+              Close
+            </button>
+          </div>
+
+          {dept.faqs?.length > 0 && (
+            <div className="row-wrap">
+              {dept.faqs.map((faq) => (
+                <button
+                  key={faq.q}
+                  type="button"
+                  className="btn btn-secondary"
+                  style={{ textAlign: 'left', justifyContent: 'flex-start' }}
+                  disabled={askLoading}
+                  onClick={() => submitInlineAsk(faq.q)}
+                >
+                  {faq.q}
+                </button>
+              ))}
+            </div>
+          )}
+
+          <form
+            className="stack-sm"
+            onSubmit={(e) => {
+              e.preventDefault();
+              submitInlineAsk(askInput);
+            }}
+          >
+            <label htmlFor="dept-inline-ask" className="field-label">
+              Ask a specific policy or support question
+            </label>
+            <textarea
+              id="dept-inline-ask"
+              className="text-area"
+              style={{ minHeight: '76px' }}
+              maxLength={MAX_INPUT_CHARS}
+              value={askInput}
+              onChange={(e) => setAskInput(e.target.value)}
+              placeholder={`Ask anything about ${dept.name} policies, deadlines, or support...`}
+            />
+            <div className="row-wrap" style={{ justifyContent: 'space-between' }}>
+              <span className="char-counter" style={{ marginTop: 0 }}>
+                {askInput.length} / {MAX_INPUT_CHARS}
+              </span>
+              <button type="submit" className="btn btn-primary" disabled={askLoading || !askInput.trim()}>
+                <Send size={18} aria-hidden="true" />
+                {askLoading ? 'Checking policies...' : 'Ask'}
+              </button>
+            </div>
+          </form>
+
+          {askError && (
+            <div className="card-soft row-wrap" role="alert">
+              <AlertCircle size={18} aria-hidden="true" />
+              <span>{askError}</span>
+            </div>
+          )}
+
+          {askReplies.length > 0 && (
+            <div className="stack-sm" aria-live="polite">
+              {askReplies.map((item) => (
+                <article key={item.id} className="card-soft stack-sm">
+                  <div className="muted" style={{ fontSize: '0.9rem', fontWeight: 700 }}>
+                    You asked: &ldquo;{item.question}&rdquo;
+                  </div>
+                  <p style={{ margin: 0 }}>{item.answer}</p>
+                  {item.source && (
+                    <span className="badge badge-low" style={{ alignSelf: 'flex-start' }}>
+                      <BookOpen size={14} aria-hidden="true" />
+                      Source: {item.source.policy}, {item.source.department}
+                    </span>
+                  )}
+                </article>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
 
       <div className="card stack-sm">
         <h2 className="section-title">What we help with</h2>
@@ -64,7 +209,13 @@ function DepartmentDetail({ dept, onBack, onImmediateHelp, onBookAdvisor }) {
       </div>
 
       <div className="card stack-md">
-        <h2 className="section-title">Key policies</h2>
+        <div className="row-wrap" style={{ justifyContent: 'space-between' }}>
+          <h2 className="section-title">Key policies</h2>
+          <button type="button" className="btn btn-secondary" onClick={openAskBox}>
+            <MessageSquareText size={16} aria-hidden="true" />
+            Ask about policies
+          </button>
+        </div>
         <div className="stack-sm">
           {dept.policies.map((policy) => {
             const expanded = openPolicyId === policy.id;
@@ -132,10 +283,12 @@ export default function DepartmentsTab({
   departments,
   selectedDeptId,
   highlightedIds = [],
+  backLabel,
   onSelectDept,
   onClearSelectedDept,
   onImmediateHelp,
-  onBookAdvisor
+  onBookAdvisor,
+  onCrisisDetected
 }) {
   const [query, setQuery] = useState('');
   const [previewId, setPreviewId] = useState(null);
@@ -144,10 +297,13 @@ export default function DepartmentsTab({
   if (selectedDept) {
     return (
       <DepartmentDetail
+        key={selectedDept.id}
         dept={selectedDept}
+        backLabel={backLabel}
         onBack={onClearSelectedDept}
         onImmediateHelp={onImmediateHelp}
         onBookAdvisor={onBookAdvisor}
+        onCrisisDetected={onCrisisDetected}
       />
     );
   }
